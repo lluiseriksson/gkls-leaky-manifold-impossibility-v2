@@ -67,7 +67,7 @@
 \begin{center}
 \footnotesize
 \textbf{Canonical AIRR Record:} \url{https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/}\\
-\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.5})
+\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.6})
 \end{center}
 \vspace{0.4em}
 
@@ -324,7 +324,7 @@ The first term equals $a + \Tr[Q\cL(\sigma_t - \rho)] \ge a - \frac{M}{2}d_t$ by
 \[
   \dot{q}_t \ge a - \frac{2M + \Gamma}{4}\,d_t - \frac{\Gamma}{\sqrt{2}}\,\sqrt{d_t} \qquad \text{for a.e. } t \ge 0,
 \]
-which implies \eqref{eq:ancilla-drift}. Because $0 \le d_t \le 2$ implies $d_t \le \sqrt{2 d_t}$ for all $t \ge 0$, this strengthens to
+which implies \eqref{eq:ancilla-drift}. Because $0 \le d_t \le 2$ implies $d_t \le \sqrt{2 d_t}$ for all $t \ge 0$, this relaxes the lower bound on $\dot{q}_t$ to
 \[
   \dot{q}_t \ge a - \frac{2M + 3\Gamma}{4}\sqrt{2 d_t} \qquad \text{for a.e. } t \ge 0.
 \]
@@ -459,7 +459,7 @@ The lower bound is Theorem~\ref{thm:corridor} (which holds for every initial den
 In \eqref{eq:minimax-bounds}, the lower prefactor is governed by the exterior leakage rate $a = \Tr[Q\cL(\rho)]$, whereas the reset upper prefactor is governed by the full target velocity $\trnorm{\cL(\rho)}$. Their ratio $\trnorm{\cL(\rho)}/a$ can be arbitrarily large when $\cL$ drives strong intra-support or coherent evolution alongside weak support leakage: global resetting suppresses all velocity indiscriminately. A tailored controller may improve the multiplicative constant, but Theorem~\ref{thm:minimax} establishes the exact scaling order $\Gamma^{-1}$; determining the exact minimax constant remains open.
 \end{remark}
 
-\section{Exact Saturating Models and Sharp Boundaries}
+\section{Exact Benchmark Models and Sharp Boundaries}
 \label{sec:models}
 
 \begin{proposition}[Two-state leakage and recovery]
@@ -593,52 +593,48 @@ At the remote boundary $x = \ell$, \eqref{eq:w-far} and Proposition~\ref{prop:ss
   \label{eq:ssh-asymp}
 \end{equation}
 
-\subsection{Secular Davies Generator, Explicit Lamb Shift, and Spectral Hypotheses}
+\subsection{Secular Davies Generator for Hermitian Boundary Coupling and Spectral Hypotheses}
 \label{sec:ssh-davies}
 
-At the remote boundary $x = \ell$, write $S_\ell^{(+)} := S_\ell$ and $S_\ell^{(-)} := S_\ell^\dagger$. Let $\cB_\ell := \{E' - E : E, E' \in \mathrm{spec}(H_\ell)\}$ be the set of one-particle Bohr frequencies (whose cardinality satisfies $\abs{\cB_\ell} \le (4\ell + 2)^2 = O(\ell^2)$). For each $\alpha \in \{+, -\}$ and $\omega \in \cB_\ell$, define the secular jump operator \cite{Davies1974}
+At the remote boundary $x = \ell$, consider the physical Hermitian inter-rail system--bath coupling operator
 \begin{equation}
-  A_\omega^{(\alpha)} := \sum_{\substack{E, E' \in \mathrm{spec}(H_\ell)\\ E' - E = \omega}} \Pi_{E'} S_\ell^{(\alpha)} \Pi_E,
+  V_\ell := S_\ell + S_\ell^\dagger = a_{1,\ell}^\dagger a_{0,\ell} + a_{0,\ell}^\dagger a_{1,\ell}.
+  \label{eq:hermitian-coupling}
+\end{equation}
+Let $\cB_\ell := \{E' - E : E, E' \in \mathrm{spec}(H_\ell)\}$ be the set of one-particle Bohr frequencies ($\abs{\cB_\ell} \le (4\ell + 2)^2 = O(\ell^2)$). Writing $S_\ell^{(+)} := S_\ell$ and $S_\ell^{(-)} := S_\ell^\dagger$, define the directional and total secular jump operators \cite{Davies1974} for each $\omega \in \cB_\ell$:
+\begin{equation}
+  A_\omega^{(\alpha)} := \sum_{\substack{E, E' \in \mathrm{spec}(H_\ell)\\ E' - E = \omega}} \Pi_{E'} S_\ell^{(\alpha)} \Pi_E \quad (\alpha \in \{+, -\}),
+  \qquad V_\omega := \sum_{\substack{E, E' \in \mathrm{spec}(H_\ell)\\ E' - E = \omega}} \Pi_{E'} V_\ell \Pi_E = A_\omega^{(+)} + A_\omega^{(-)},
   \label{eq:secular-jump}
 \end{equation}
-noting that $(A_\omega^{(+)})^\dagger = A_{-\omega}^{(-)}$. Consider the interaction-picture secular Davies generator with explicit Lamb-shift Hamiltonian $H_{\mathrm{LS},\ell} = H_{\mathrm{LS},\ell}^\dagger$:
+so $V_\omega^\dagger = V_{-\omega}$ and $(A_\omega^{(+)})^\dagger = A_{-\omega}^{(-)}$. Under weak coupling to a stationary reservoir with spectral density $G_\ell(\omega) \ge 0$ and real principal-value Lamb-shift coefficients $\lambda_\ell(\omega) \in \mathbb{R}$, the interaction-picture secular Davies generator takes the standard form \cite{Davies1974}
 \begin{equation}
-  \cL_\ell(X) = -i\bigl[H_{\mathrm{LS},\ell}, X\bigr] + \sum_{\alpha \in \{+, -\}} \sum_{\omega \in \cB_\ell} G_\ell^{(\alpha)}(\omega)\,\cD\bigl[A_\omega^{(\alpha)}\bigr](X),
+  \cL_\ell(X) = -i\bigl[H_{\mathrm{LS},\ell}, X\bigr] + \sum_{\omega \in \cB_\ell} G_\ell(\omega)\,\cD\bigl[V_\omega\bigr](X),
+  \qquad H_{\mathrm{LS},\ell} := \sum_{\omega \in \cB_\ell} \lambda_\ell(\omega)\,V_\omega^\dagger V_\omega.
   \label{eq:davies-gen}
 \end{equation}
-where $G_\ell^{(\alpha)}(\omega) \ge 0$ are the bath spectral densities and $H_{\mathrm{LS},\ell}$ commutes with $H_\ell$ (as holds automatically for the standard Davies Lamb shift $H_{\mathrm{LS},\ell} = \sum_{\alpha,\omega} \lambda_\ell^{(\alpha)}(\omega)\,(A_\omega^{(\alpha)})^\dagger A_\omega^{(\alpha)}$). We impose the following width-uniform spectral hypotheses with soft filter profile $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$; exact filtering corresponds to the separate case $\varepsilon_\ell = 0$):
+Because $A_\omega^{(+)}$ maps rail $0$ to rail $1$ while $A_\omega^{(-)}$ maps rail $1$ to rail $0$, their ranges are orthogonal, forcing $(A_\omega^{(+)})^\dagger A_\omega^{(-)} = 0$ identically; hence $V_\omega^\dagger V_\omega = (A_\omega^{(+)})^\dagger A_\omega^{(+)} + (A_\omega^{(-)})^\dagger A_\omega^{(-)}$. Moreover, by exact rail-exchange symmetry of $H_\ell$ and $V_\ell$, on the logical code subspace $P_\ell = \Pi_{E=0}$ we have
+\begin{equation}
+  P_\ell V_\omega^\dagger V_\omega P_\ell
+  = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 \bigl(\ketbra{0_L}{0_L} + \ketbra{1_L}{1_L}\bigr)
+  = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 P_\ell,
+  \label{eq:ls-commute}
+\end{equation}
+so $P_\ell H_{\mathrm{LS},\ell} P_\ell \propto P_\ell$ is a scalar multiple of the code projector. Consequently, \emph{without any assumption on dispersive bulk Lamb-shift decay}, the Davies Lamb shift satisfies $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically for every logical state $\rho_\ell$ supported on $P_\ell$.
+
+We impose three width-uniform spectral hypotheses with soft filter profile $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$; exact filtering corresponds to $\varepsilon_\ell = 0$):
 \begin{enumerate}
-  \item \textbf{Logical ($\omega = 0$) rates:} $0 < d_- \le G_\ell^{(\alpha)}(0) \le d_+$ for $\alpha \in \{+, -\}$, with width-independent constants $d_-, d_+$.
-  \item \textbf{Zero-mode-to-bulk ($\omega \neq 0$) rates:} for every nonzero one-particle bulk energy $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$ and $\alpha \in \{+, -\}$, the crossing rate obeys $g_- \varepsilon_\ell \le G_\ell^{(\alpha)}(\omega) \le g_+ \varepsilon_\ell$, with width-independent constants $0 < g_- \le g_+$.
-  \item \textbf{Bulk-to-bulk upper bound:} for every $\omega \in \cB_\ell$ and $\alpha \in \{+, -\}$, $0 \le G_\ell^{(\alpha)}(\omega) \le G_{\max}$ with $G_{\max}$ independent of $\ell$ (or at most $\exp[o(\ell)]$).
-  \item \textbf{Lamb-shift bounds:} $H_{\mathrm{LS},\ell}$ commutes with $H_\ell$ (hence with $P_\ell = \Pi_{E=0}$), satisfies the subexponential bulk norm bound $\opnorm{H_{\mathrm{LS},\ell}} \le \exp[o(\ell)]$, and satisfies the logical target commutator bound
-  \begin{equation}
-    \trnorm{\bigl[H_{\mathrm{LS},\ell}, \rho_\ell\bigr]} \le 2\lambda_{d,+}\,w_{\mathrm{far}}^2 + 2\lambda_{c,+}\,\varepsilon_\ell\,w_{\mathrm{far}}(1 - w_{\mathrm{far}})
-    \label{eq:ls-bound}
-  \end{equation}
-  for width-independent constants $\lambda_{d,+}, \lambda_{c,+} \ge 0$.
+  \item \textbf{Logical ($\omega = 0$) rate:} $0 < d_- \le G_\ell(0) \le d_+$, with width-independent constants $d_-, d_+$.
+  \item \textbf{Zero-mode-to-bulk ($\omega \neq 0$) rates:} for every nonzero one-particle bulk energy $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$, the bath spectral density obeys $g_- \varepsilon_\ell \le G_\ell(\omega) \le g_+ \varepsilon_\ell$, with width-independent constants $0 < g_- \le g_+$.
+  \item \textbf{Uniform spectral and Lamb-shift upper bounds:} for every $\omega \in \cB_\ell$, $0 \le G_\ell(\omega) \le G_{\max}$ and $\abs{\lambda_\ell(\omega)} \le \Lambda_{\max}$ with $G_{\max}, \Lambda_{\max}$ independent of $\ell$ (or at most $\exp[o(\ell)]$).
 \end{enumerate}
 
-\begin{remark*}[Physical regime, Hermitian coupling, zero-temperature baths, and Lamb shifts]
-Four structural remarks clarify hypotheses (1)--(4) above:
+\begin{remark*}[Physical regime, zero-temperature baths, and asymmetric generalizations]
+Three remarks clarify hypotheses (1)--(3) above:
 \begin{itemize}
-  \item \emph{Soft spectral filter interpretation:} The attenuation $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ is a modeling hypothesis representing an engineered band-edge filter (such as cascaded narrowband resonators or spectral-filter stages whose selectivity grows with architecture width $\ell$, with $q = 0$ recovering a width-independent unfiltered bath tail). Because $G_\ell^{(\alpha)}(\omega)$ depends solely on the Bohr frequency $\omega$, any bulk-to-bulk transition sharing $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$ automatically satisfies $G_\ell^{(\alpha)}(\omega) \le g_+\varepsilon_\ell \le G_{\max}$, while all remaining bulk Bohr frequencies (including near-zero intra-band spacings, where physical bath densities remain $O(1)$) are bounded uniformly by $G_{\max}$ in Hypothesis~(3).
-  \item \emph{Zero-temperature (downward-only) baths:} By chiral symmetry $\Sigma_z H_\ell \Sigma_z = -H_\ell$, positive- and negative-energy bulk states carry identical $A_\ell$-site weights, so $\sum_{\omega < 0}\norm{\Pi_\omega S_\ell\ket{0_L}}^2 = \frac{1}{2}w_{\mathrm{far}}(1-w_{\mathrm{far}})$. Thus, if $G_\ell^{(\alpha)}(\omega) = 0$ for $\omega > 0$ while $G_\ell^{(\alpha)}(\omega) \in [g_-\varepsilon_\ell, g_+\varepsilon_\ell]$ for $\omega < 0$, Proposition~\ref{prop:ssh-leakage} holds with $g_-$ replaced by $g_-/2$, leaving $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$ and $g_{\min}$ unchanged.
-  \item \emph{Combined Hermitian coupling $V = S_\ell + S_\ell^\dagger$:} If a single bath couples to the Hermitian operator $V = S_\ell + S_\ell^\dagger$ with secular jumps $V_\omega = A_\omega^{(+)} + A_\omega^{(-)}$ and spectral density $G_\ell(\omega)$, orthogonality of rail-$1$ and rail-$0$ ranges forces $(A_\omega^{(+)})^\dagger A_\omega^{(-)} = 0$ identically. Hence
-  \[
-    V_\omega^\dagger V_\omega = (A_\omega^{(+)})^\dagger A_\omega^{(+)} + (A_\omega^{(-)})^\dagger A_\omega^{(-)},
-  \]
-  so all cross terms vanish identically from both the anticommutator and the Davies Lamb shift. Moreover, $A_\omega^{(+)} P_\ell$ and $A_\omega^{(-)} P_\ell$ have orthogonal domains ($\ket{0_L} \perp \ket{1_L}$) and orthogonal ranges, giving
-  \[
-    \opnorm{V_\omega P_\ell}^2 = \max\bigl\{\opnorm{A_\omega^{(+)} P_\ell}^2,\, \opnorm{A_\omega^{(-)} P_\ell}^2\bigr\} \le \opnorm{A_\omega^{(+)} P_\ell}^2 + \opnorm{A_\omega^{(-)} P_\ell}^2;
-  \]
-  consequently Propositions~\ref{prop:ssh-leakage} and~\ref{prop:no-mode-factor} hold with the exact same bounds and constants.
-  \item \emph{Automatic Lamb-shift satisfaction:} For the standard Davies Lamb shift $H_{\mathrm{LS},\ell} = \sum_{\alpha,\omega} \lambda_\ell^{(\alpha)}(\omega)(A_\omega^{(\alpha)})^\dagger A_\omega^{(\alpha)}$, we have
-  \[
-    (A_\omega^{(+)})^\dagger A_\omega^{(+)} P_\ell = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 \ketbra{0_L}{0_L},
-    \qquad (A_\omega^{(-)})^\dagger A_\omega^{(-)} P_\ell = \norm{\Pi_\omega S_\ell^\dagger \ket{1_L}}^2 \ketbra{1_L}{1_L}.
-  \]
-  If the bath is rail-symmetric ($\lambda_\ell^{(+)}(\omega) = \lambda_\ell^{(-)}(\omega)$), then $P_\ell H_{\mathrm{LS},\ell} P_\ell \propto P_\ell$, so $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically for \emph{every} logical state $\rho_\ell$ ($\lambda_{d,+} = \lambda_{c,+} = 0$), even when dispersive tails are $O(1)$ at bulk frequencies. Without rail symmetry, \eqref{eq:ls-bound} holds whenever $\abs{\lambda_\ell^{(\alpha)}(0)} \le \lambda_{d,+}$ and asymmetric bulk shifts satisfy $\abs{\lambda_\ell^{(\alpha)}(\omega)} \le \lambda_{c,+}\varepsilon_\ell$, while uniform $\abs{\lambda_\ell^{(\alpha)}(\omega)} \le \Lambda_{\max}$ gives $\opnorm{H_{\mathrm{LS},\ell}} \le 2\abs{\cB_\ell}\Lambda_{\max} = O(\ell^2) \le \exp[o(\ell)]$.
+  \item \emph{Soft spectral filter interpretation:} The attenuation $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ is a modeling hypothesis representing an engineered band-edge filter (such as cascaded narrowband resonators whose selectivity grows with width $\ell$, with $q = 0$ recovering a width-independent unfiltered bath tail). Because $G_\ell(\omega)$ is a single function of $\omega$, Hypothesis~(2) suppresses any bulk-to-bulk channel that happens to share a Bohr frequency $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$, whereas near-zero intra-band bulk spacings remain $O(1)$ and are covered uniformly by $G_{\max}$ in Hypothesis~(3).
+  \item \emph{Zero-temperature (downward-only) baths:} By chiral symmetry $\Sigma_z H_\ell \Sigma_z = -H_\ell$, positive- and negative-energy bulk states carry identical $A_\ell$-site weights, so $\sum_{\omega < 0}\norm{\Pi_\omega S_\ell\ket{0_L}}^2 = \frac{1}{2}w_{\mathrm{far}}(1-w_{\mathrm{far}})$. Thus, if $G_\ell(\omega) = 0$ for $\omega > 0$ while $G_\ell(\omega) \in [g_-\varepsilon_\ell, g_+\varepsilon_\ell]$ for $\omega < 0$, Proposition~\ref{prop:ssh-leakage} holds with $g_-$ replaced by $g_-/2$, leaving $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$ and $g_{\min}$ unchanged.
+  \item \emph{Separate directional baths:} If two independent rail-asymmetric environments yield separate dissipators $\sum_{\alpha,\omega} G_\ell^{(\alpha)}(\omega)\cD[A_\omega^{(\alpha)}]$, Propositions~\ref{prop:ssh-leakage} and~\ref{prop:no-mode-factor} still hold verbatim provided any residual rail-asymmetric Lamb shift satisfies $\trnorm{[H_{\mathrm{LS},\ell}, \rho_\ell]} \le 2\lambda_{d,+}w_{\mathrm{far}}^2 + 2\lambda_{c,+}\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}})$ (which requires compensating $O(1)$ dispersive Hilbert-transform tails when rail symmetry is broken).
 \end{itemize}
 \end{remark*}
 
@@ -647,14 +643,14 @@ Four structural remarks clarify hypotheses (1)--(4) above:
 
 Define the \emph{retained logical transfer rate} of $\cL_\ell$ on the code space by
 \begin{equation}
-  s_\ell := G_\ell^{(+)}(0)\abs{\bra{1_L}S_\ell\ket{0_L}}^2 + G_\ell^{(-)}(0)\abs{\bra{0_L}S_\ell^\dagger\ket{1_L}}^2
-  = \bigl(G_\ell^{(+)}(0) + G_\ell^{(-)}(0)\bigr)\,w_{\mathrm{far}}^2.
+  s_\ell := G_\ell(0)\Bigl(\abs{\bra{1_L}S_\ell\ket{0_L}}^2 + \abs{\bra{0_L}S_\ell^\dagger\ket{1_L}}^2\Bigr)
+  = 2 G_\ell(0)\,w_{\mathrm{far}}^2.
   \label{eq:s-ell-def}
 \end{equation}
 
 \begin{proposition}[Microscopic leakage and logical rate bounds]
 \label{prop:ssh-leakage}
-For the remote-boundary Davies generator \eqref{eq:davies-gen} at any logical target $\rho_\ell$ with diagonal populations $p_0 = \bra{0_L}\rho_\ell\ket{0_L}$ and $p_1 = \bra{1_L}\rho_\ell\ket{1_L}$ ($p_0 + p_1 = 1$), the outward support-leakage rate $a_\ell = \Tr[Q_\ell\cL_\ell(\rho_\ell)]$ and the retained logical transfer rate $s_\ell$ satisfy
+For the remote-boundary Davies generator \eqref{eq:davies-gen} at any logical target $\rho_\ell$ supported on $P_\ell$, the outward support-leakage rate $a_\ell = \Tr[Q_\ell\cL_\ell(\rho_\ell)]$ and the retained logical transfer rate $s_\ell$ satisfy
 \begin{equation}
   g_- \varepsilon_\ell w_{\mathrm{far}}(1 - w_{\mathrm{far}}) \le a_\ell \le g_+ \varepsilon_\ell w_{\mathrm{far}}(1 - w_{\mathrm{far}}),
   \qquad 2 d_- w_{\mathrm{far}}^2 \le s_\ell \le 2 d_+ w_{\mathrm{far}}^2.
@@ -669,30 +665,30 @@ Consequently,
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:tangent-cone}, the Lamb-shift term $-i[H_{\mathrm{LS},\ell}, \rho_\ell]$ contributes zero to $a_\ell$, and
+By Lemma~\ref{lem:tangent-cone}, the Lamb-shift term contributes zero to $a_\ell$, and
 \[
-  a_\ell = \sum_{\alpha \in \{+, -\}} \sum_{\omega \in \cB_\ell} G_\ell^{(\alpha)}(\omega)\,\Tr\bigl[Q_\ell A_\omega^{(\alpha)} \rho_\ell (A_\omega^{(\alpha)})^\dagger\bigr].
+  a_\ell = \sum_{\omega \in \cB_\ell} G_\ell(\omega)\,\Tr\bigl[Q_\ell V_\omega \rho_\ell V_\omega^\dagger\bigr].
 \]
-For $\omega = 0$, $A_0^{(\alpha)} P_\ell = \Pi_0 S_\ell^{(\alpha)} \Pi_0$ maps $P_\ell$ into $P_\ell$, so $Q_\ell A_0^{(\alpha)} P_\ell = 0$. For $\omega \neq 0$, $A_\omega^{(+)} P_\ell = \Pi_\omega S_\ell \Pi_0$ annihilates $\ket{1_L}$ (since $S_\ell = a_{1,\ell}^\dagger a_{0,\ell}$ vanishes on rail $1$), whereas $A_\omega^{(-)} P_\ell = \Pi_\omega S_\ell^\dagger \Pi_0$ annihilates $\ket{0_L}$. Moreover, $\Pi_\omega = Q_\ell \Pi_\omega$ for every $\omega \neq 0$, so
+For $\omega = 0$, $V_0 P_\ell = \Pi_0 V_\ell \Pi_0$ maps $P_\ell$ into $P_\ell$, so $Q_\ell V_0 P_\ell = 0$. For $\omega \neq 0$, $V_\omega P_\ell = \Pi_\omega (S_\ell + S_\ell^\dagger)\Pi_0 = A_\omega^{(+)} P_\ell + A_\omega^{(-)} P_\ell$ vanishes unless $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$. Moreover, $A_\omega^{(+)}\ket{0_L} = \Pi_\omega S_\ell\ket{0_L}$ lives strictly on rail~$1$ while $A_\omega^{(-)}\ket{1_L} = \Pi_\omega S_\ell^\dagger\ket{1_L}$ lives strictly on rail~$0$, so the two output vectors are orthogonal in $\cH_\ell$ and any logical coherence $\bra{0_L}\rho_\ell\ket{1_L}$ cancels identically from the trace. Writing $p_0 = \bra{0_L}\rho_\ell\ket{0_L}$, $p_1 = \bra{1_L}\rho_\ell\ket{1_L}$ ($p_0 + p_1 = 1$) and using $Q_\ell \Pi_\omega = \Pi_\omega$ for $\omega \neq 0$,
 \[
-  a_\ell = \sum_{\omega \neq 0} \Bigl(G_\ell^{(+)}(\omega)\,p_0\,\norm{\Pi_\omega S_\ell \ket{0_L}}^2
-    + G_\ell^{(-)}(\omega)\,p_1\,\norm{\Pi_\omega S_\ell^\dagger \ket{1_L}}^2\Bigr).
+  a_\ell = \sum_{\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}} G_\ell(\omega)\Bigl(p_0\,\norm{\Pi_\omega S_\ell \ket{0_L}}^2
+    + p_1\,\norm{\Pi_\omega S_\ell^\dagger \ket{1_L}}^2\Bigr).
 \]
-Notice that any logical coherence $\bra{0_L}\rho_\ell\ket{1_L}$ drops out completely (even if $S_\ell$ and $S_\ell^\dagger$ were combined into a single Hermitian jump $V(\omega) = A_\omega^{(+)} + A_\omega^{(-)}$, the output vectors $\Pi_\omega S_\ell\ket{0_L}$ and $\Pi_\omega S_\ell^\dagger\ket{1_L}$ live on orthogonal rails and have zero cross-term). Since the spectral projectors $\{\Pi_\omega\}_{\omega \neq 0}$ are pairwise orthogonal and sum to $Q_\ell$ independently of any bulk degeneracies,
+Since the spectral projectors $\{\Pi_\omega\}_{\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}}$ are pairwise orthogonal and sum to $Q_\ell$ independently of any bulk degeneracies,
 \[
-  \sum_{\omega \neq 0} \norm{\Pi_\omega S_\ell \ket{0_L}}^2 = \bra{0_L}S_\ell^\dagger Q_\ell S_\ell\ket{0_L} = w_{\mathrm{far}}(1 - w_{\mathrm{far}}),
+  \sum_{\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}} \norm{\Pi_\omega S_\ell \ket{0_L}}^2 = \bra{0_L}S_\ell^\dagger Q_\ell S_\ell\ket{0_L} = w_{\mathrm{far}}(1 - w_{\mathrm{far}}),
 \]
-and identically for $S_\ell^\dagger\ket{1_L}$ by Proposition~\ref{prop:ssh-sum-rules}. Applying $g_- \varepsilon_\ell \le G_\ell^{(\alpha)}(\omega) \le g_+ \varepsilon_\ell$ and $p_0 + p_1 = 1$ yields the first inequality in \eqref{eq:a-s-bounds}. The second inequality follows immediately from \eqref{eq:s-ell-def} and $d_- \le G_\ell^{(\alpha)}(0) \le d_+$. Inserting \eqref{eq:ssh-asymp} and $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ yields \eqref{eq:a-s-asymp}.
+and identically for $S_\ell^\dagger\ket{1_L}$ by Proposition~\ref{prop:ssh-sum-rules}. Applying $g_- \varepsilon_\ell \le G_\ell(\omega) \le g_+ \varepsilon_\ell$ and $p_0 + p_1 = 1$ yields the first inequality in \eqref{eq:a-s-bounds}. The second inequality follows immediately from \eqref{eq:s-ell-def} and $d_- \le G_\ell(0) \le d_+$. Inserting \eqref{eq:ssh-asymp} and $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ yields \eqref{eq:a-s-asymp}.
 \end{proof}
 
 \begin{proposition}[No hidden exponential mode factor]
 \label{prop:no-mode-factor}
-Under the Davies generator \eqref{eq:davies-gen} and spectral hypotheses (1)--(4), the target velocity obeys
+Under the Hermitian-coupling Davies generator \eqref{eq:davies-gen} and spectral hypotheses (1)--(3), the target velocity obeys
 \begin{equation}
   \trnorm{\cL_\ell(\rho_\ell)} \le C_d\,w_{\mathrm{far}}^2 + C_c\,\varepsilon_\ell\,w_{\mathrm{far}}(1 - w_{\mathrm{far}}),
   \label{eq:vel-bound}
 \end{equation}
-with width-independent constants $C_d := 4 d_+ + 2\lambda_{d,+}$ and $C_c := 4 g_+ + 2\lambda_{c,+}$ (reducing to $C_d = 4d_+$ and $C_c = 4g_+$ whenever $H_{\mathrm{LS},\ell}$ commutes with $\rho_\ell$). Moreover, the full induced norm satisfies the subexponential upper bound
+with width-independent constants $C_d := 2 d_+$ and $C_c := 2 g_+$ (or $4 d_+$ and $4 g_+$ for two separate directional baths). Moreover, the full induced norm satisfies the subexponential upper bound
 \begin{equation}
   M_\ell := \indnorm{\cL_\ell} \le \exp\bigl[o(\ell)\bigr].
   \label{eq:M-ell-bound}
@@ -700,24 +696,27 @@ with width-independent constants $C_d := 4 d_+ + 2\lambda_{d,+}$ and $C_c := 4 g
 \end{proposition}
 
 \begin{proof}
-For every secular jump $J = A_\omega^{(\alpha)}$, the operator $J^\dagger J = \sum_E \Pi_E (S_\ell^{(\alpha)})^\dagger \Pi_{E+\omega} S_\ell^{(\alpha)} \Pi_E$ is energy-block diagonal and therefore commutes with $P_\ell = \Pi_0$. Since $\rho_\ell = P_\ell \rho_\ell P_\ell$, we have $J^\dagger J \rho_\ell = (J P_\ell)^\dagger (J P_\ell) \rho_\ell$ and $\rho_\ell J^\dagger J = \rho_\ell (J P_\ell)^\dagger (J P_\ell)$, hence $\cD[J](\rho_\ell) = \cD[J P_\ell](\rho_\ell)$ \emph{exactly}. For any operator $B$ and density matrix $\rho_\ell$,
+By \eqref{eq:ls-commute}, $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically, so the Lamb shift contributes zero to $\cL_\ell(\rho_\ell)$. For every secular jump $J = V_\omega$, the operator $J^\dagger J = \sum_E \Pi_E V_\ell \Pi_{E+\omega} V_\ell \Pi_E$ is energy-block diagonal and therefore commutes with $P_\ell = \Pi_0$. Since $\rho_\ell = P_\ell \rho_\ell P_\ell$, we have $J^\dagger J \rho_\ell = (J P_\ell)^\dagger (J P_\ell) \rho_\ell$ and $\rho_\ell J^\dagger J = \rho_\ell (J P_\ell)^\dagger (J P_\ell)$, hence $\cD[J](\rho_\ell) = \cD[J P_\ell](\rho_\ell)$ \emph{exactly}. For any operator $B$ and density matrix $\rho_\ell$,
 \[
   \trnorm{\cD[B](\rho_\ell)}
   \le \trnorm{B\rho_\ell B^\dagger} + \tfrac{1}{2}\trnorm{B^\dagger B \rho_\ell} + \tfrac{1}{2}\trnorm{\rho_\ell B^\dagger B}
   \le 2\opnorm{B}^2 \trnorm{\rho_\ell} = 2\opnorm{B}^2.
 \]
-Setting $B = A_\omega^{(\alpha)} P_\ell$, note that $(A_\omega^{(+)} P_\ell)^\dagger (A_\omega^{(+)} P_\ell) = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 \ketbra{0_L}{0_L}$ is rank at most one, so $\opnorm{A_\omega^{(+)} P_\ell}^2 = \norm{\Pi_\omega S_\ell \ket{0_L}}^2$ (and similarly $\opnorm{A_\omega^{(-)} P_\ell}^2 = \norm{\Pi_\omega S_\ell^\dagger \ket{1_L}}^2$). Summing over $\alpha \in \{+, -\}$ and $\omega \in \cB_\ell$:
+Setting $B = V_\omega P_\ell$, \eqref{eq:ls-commute} gives $B^\dagger B = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 P_\ell$, so $\opnorm{V_\omega P_\ell}^2 = \norm{\Pi_\omega S_\ell \ket{0_L}}^2$. Summing over $\omega \in \cB_\ell$:
 \begin{itemize}
-  \item At $\omega = 0$: $\sum_{\alpha \in \{+,-\}} 2 G_\ell^{(\alpha)}(0) w_{\mathrm{far}}^2 \le 4 d_+ w_{\mathrm{far}}^2$.
-  \item At $\omega \neq 0$: since $A_\omega^{(\alpha)} P_\ell = \Pi_\omega S_\ell^{(\alpha)} \Pi_0$ vanishes unless $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$, Hypothesis~(2) applies to every nonzero term, giving $\sum_{\alpha \in \{+,-\}} \sum_{\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}} 2 G_\ell^{(\alpha)}(\omega) \opnorm{A_\omega^{(\alpha)} P_\ell}^2 \le 4 g_+ \varepsilon_\ell w_{\mathrm{far}}(1 - w_{\mathrm{far}})$ by Proposition~\ref{prop:ssh-sum-rules} and orthogonality of $\{\Pi_\omega\}_{\omega\neq 0}$.
+  \item At $\omega = 0$: $2 G_\ell(0) \opnorm{V_0 P_\ell}^2 = 2 G_\ell(0) w_{\mathrm{far}}^2 \le 2 d_+ w_{\mathrm{far}}^2$.
+  \item At $\omega \neq 0$: since $V_\omega P_\ell = \Pi_\omega V_\ell \Pi_0$ vanishes unless $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$, Hypothesis~(2) and Proposition~\ref{prop:ssh-sum-rules} give
+  \[
+    \sum_{\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}} 2 G_\ell(\omega)\,\norm{\Pi_\omega S_\ell\ket{0_L}}^2
+    \le 2 g_+ \varepsilon_\ell\,w_{\mathrm{far}}(1 - w_{\mathrm{far}}).
+  \]
 \end{itemize}
-Crucially, bulk-to-bulk transitions annihilate $\rho_\ell$ identically, so no factor of the number of bulk modes multiplies the target velocity. Combining the dissipative estimate with the Lamb-shift bound \eqref{eq:ls-bound} proves \eqref{eq:vel-bound}.
+Crucially, bulk-to-bulk transitions annihilate $\rho_\ell$ identically, so no factor of the number of bulk modes multiplies the target velocity, proving \eqref{eq:vel-bound}.
 
-For the full induced norm \eqref{eq:M-ell-bound}, every secular jump satisfies $\opnorm{A_\omega^{(\alpha)}} \le \opnorm{S_\ell^{(\alpha)}} = 1$ (since $A_\omega^{(\alpha)}$ maps orthogonal energy eigenspaces to orthogonal energy eigenspaces, its operator norm equals $\max_E \opnorm{\Pi_{E+\omega} S_\ell^{(\alpha)} \Pi_E} \le \opnorm{S_\ell^{(\alpha)}} = 1$). Because $\indnorm{\cD[J]} \le 2\opnorm{J}^2 \le 2$ and $\indnorm{-i[H_{\mathrm{LS},\ell}, \cdot]} \le 2\opnorm{H_{\mathrm{LS},\ell}}$, the triangle inequality yields
+For the full induced norm \eqref{eq:M-ell-bound}, every secular jump satisfies $\opnorm{V_\omega} = \max_E \opnorm{\Pi_{E+\omega} V_\ell \Pi_E} \le \opnorm{V_\ell} = 1$ (since $V_\ell = \ketbra{1,\ell}{0,\ell} + \ketbra{0,\ell}{1,\ell}$ is a partial isometry of norm $1$). Hence $\opnorm{H_{\mathrm{LS},\ell}} \le \abs{\cB_\ell}\Lambda_{\max}$ and $\indnorm{\cD[V_\omega]} \le 2\opnorm{V_\omega}^2 \le 2$, so the triangle inequality yields
 \[
-  \indnorm{\cL_\ell} \le 2\opnorm{H_{\mathrm{LS},\ell}} + 4\abs{\cB_\ell} G_{\max} \le \exp\bigl[o(\ell)\bigr],
+  \indnorm{\cL_\ell} \le 2\abs{\cB_\ell}\Lambda_{\max} + 2\abs{\cB_\ell} G_{\max} = O(\ell^2) \le \exp\bigl[o(\ell)\bigr]. \qedhere
 \]
-using $\abs{\cB_\ell} = O(\ell^2)$ and hypotheses (3)--(4).
 \end{proof}
 
 \subsection{Exact Autonomous Controller-Growth Threshold}
@@ -725,7 +724,7 @@ using $\abs{\cB_\ell} = O(\ell^2)$ and hypotheses (3)--(4).
 
 \begin{theorem}[Necessary autonomous controller exponent]
 \label{thm:ssh-nec}
-Assume the soft-filter hypothesis $\varepsilon_\ell = \exp[-q\ell + o(\ell)] > 0$ ($q \ge 0$) with Hypotheses~(1)--(4) of Section~\ref{sec:ssh-davies}, so $a_\ell > 0$ obeys \eqref{eq:a-s-asymp}. Let $t \mapsto \cK_\ell(t)$ be a family of measurable admissible system-only GKLS controllers with norm budgets $\Gamma_\ell = \esssup_{t\ge 0}\indnorm{\cK_\ell(t)} \le \exp[g\ell + o(\ell)]$ for some $g \ge 0$. For any target accuracy exponent $\beta > 0$, if the controlled trajectories $\sigma_{\ell,t}$ satisfy
+Assume the soft-filter hypothesis $\varepsilon_\ell = \exp[-q\ell + o(\ell)] > 0$ ($q \ge 0$) with Hypotheses~(1)--(3) of Section~\ref{sec:ssh-davies}, so $a_\ell > 0$ obeys \eqref{eq:a-s-asymp}. Let $t \mapsto \cK_\ell(t)$ be a family of measurable admissible system-only GKLS controllers with norm budgets $\Gamma_\ell = \esssup_{t\ge 0}\indnorm{\cK_\ell(t)} \le \exp[g\ell + o(\ell)]$ for some $g \ge 0$. For any target accuracy exponent $\beta > 0$, if the controlled trajectories $\sigma_{\ell,t}$ satisfy
 \begin{equation}
   \limsup_{t\to\infty}\trnorm{\sigma_{\ell,t} - \rho_\ell} \le \exp\bigl[-\beta\ell + o(\ell)\bigr],
   \label{eq:ideal-scale}
@@ -735,7 +734,7 @@ then necessarily $g \ge \max\{0, \beta - (2m + q)\}$. In particular, at the reta
   g \ge \max\{0, 2m - q\}.
   \label{eq:g-nec}
 \end{equation}
-Moreover, for arbitrary finite-dimensional ancilla-assisted joint controllers $\cK_{SA,\ell}(t)$ with $\esssup_{t\ge 0}\indnorm{\cK_{SA,\ell}(t)} \le \exp[g_{\mathrm{anc}}\ell + o(\ell)]$ ($g_{\mathrm{anc}} \ge 0$), Theorem~\ref{thm:ancilla-corridor} yields $g_{\mathrm{anc}} \ge \max\{0, \beta/2 - (2m + q)\}$.
+Moreover, for arbitrary finite-dimensional ancilla-assisted joint controllers $\cK_{SA,\ell}(t)$ whose budgets satisfy $\esssup_{t\ge 0}\indnorm{\cK_{SA,\ell}(t)} \le \exp[g_{\mathrm{anc}}\ell + o(\ell)]$ ($g_{\mathrm{anc}} \ge 0$), Theorem~\ref{thm:ancilla-corridor} yields $g_{\mathrm{anc}} \ge \max\{0, \beta/2 - (2m + q)\}$.
 \end{theorem}
 
 \begin{proof}
@@ -808,7 +807,7 @@ The controller budget $\Gamma = \esssup_t\indnorm{\cK_t}$ is an induced superope
 \section{Formal Verification and Reproducible Numerical Diagnostics}
 \label{sec:numerics}
 
-To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.5}) with continuous integration at\\
+To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.6}) with continuous integration at\\
 \centerline{\url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2}.}
 
 \subsection{Standalone Zero-Mathlib Lean 4.36.0 Formalization}
@@ -856,7 +855,7 @@ The script \texttt{src/python/verify\_zero\_float.py} self-audits its abstract s
 In addition, the diagnostic script \texttt{diagnostic\_numerics.py} (in \texttt{src/python/}) runs deterministic floating-point checks using NumPy's PCG64 generator seeded at \texttt{20261205}, archiving outputs in \texttt{data/diagnostic\_numerics.json} (tested with \texttt{pytest -W error}):
 \begin{itemize}
   \item \textbf{Boundary cone and ancilla ensemble:} Across 500 random 4D controllers (Gaussian Hermitian $H_{\cK}$, two Frobenius-normalized complex Ginibre jumps with $\mathrm{Exp}(1)$ rates) added to a leaky noise generator ($a_{\cL} = 0.325$), the smallest outward controller flow was $3.09 \times 10^{-3}$ (no negative value occurred; maximum imaginary residual $4.54 \times 10^{-17}$). Across 200 random 6D ($3\times 2$) joint ancilla controllers with $a_{\mathrm{local}} = 0.57$, the minimum total outward flow was $0.57003 > 0.57$.
-  \item \textbf{Renewal identity and global remainder bound:} On the 3-level coherent leaky model ($a = 13/30$, $\trnorm{\cL(\rho)} \approx 0.8667$, $\trnorm{\cL^2(\rho)} \approx 0.6056$), direct matrix exponentiation $\exp[t(\cL + \kappa\cR_\rho)](\sigma_0)$ agreed with adaptive quadrature of \eqref{eq:renewal} in Euclidean vector norm to $3.62 \times 10^{-16}$. At $\kappa = 10^4$, the exact scaled defect $\abs{\kappa\Tr(Q\sigma_\kappa) - a} = 3.0276 \times 10^{-5}$ sat tightly beneath the global analytical bound $\trnorm{\cL^2(\rho)}/(2\kappa) = 3.0278 \times 10^{-5}$ (Figure~\ref{fig:minimax}; this near-saturation occurs because $\abs{\Tr(Q\cL^2(\rho))} \approx \frac{1}{2}\trnorm{\cL^2(\rho)}$ in this model, confirming that the prefactor $1/2$ in \eqref{eq:global-rem} is asymptotically sharp). In Proposition~\ref{prop:two-state} ($\lambda = 0.25, \mu = 0.10, \kappa = 10^4$), $\abs{\kappa q_\kappa - \lambda} = 8.75 \times 10^{-6}$.
+  \item \textbf{Renewal identity and global remainder bound:} On the 3-level coherent leaky model ($a = 13/30$, $\trnorm{\cL(\rho)} \approx 0.8667$, $\trnorm{\cL^2(\rho)} \approx 0.6056$), direct matrix exponentiation $\exp[t(\cL + \kappa\cR_\rho)](\sigma_0)$ agreed with adaptive quadrature of \eqref{eq:renewal} in Euclidean vector norm to $3.62 \times 10^{-16}$. At $\kappa = 10^4$, the exact scaled defect $\abs{\kappa\Tr(Q\sigma_\kappa) - a} = 3.0276 \times 10^{-5}$ sat tightly beneath the global analytical bound $\trnorm{\cL^2(\rho)}/(2\kappa) = 3.0278 \times 10^{-5}$ (Figure~\ref{fig:minimax}; this near-attainment occurs because $\abs{\Tr(Q\cL^2(\rho))} \approx \frac{1}{2}\trnorm{\cL^2(\rho)}$ in this 3-level instance). In Proposition~\ref{prop:two-state} ($\lambda = 0.25, \mu = 0.10, \kappa = 10^4$), $\abs{\kappa q_\kappa - \lambda} = 8.75 \times 10^{-6}$.
   \item \textbf{SSH diagonalization through width $\ell = 40$:} Direct numerical diagonalization for $\zeta = 0.6$ ($m \approx 0.511$) and $\zeta = 0.75$ ($m \approx 0.288$) achieved worst remote-weight errors $5.55 \times 10^{-17}$ and $8.33 \times 10^{-17}$, worst $w_{\mathrm{far}}(1-w_{\mathrm{far}})$ sum-rule residuals $2.08 \times 10^{-17}$ and $1.39 \times 10^{-16}$, and worst Haar-random unitary bulk-basis invariance residuals $8.02 \times 10^{-18}$ and $1.73 \times 10^{-17}$. At $q = m$, the exact Davies velocity $\trnorm{\cL_\ell(\rho_\ell)}$ remained strictly below the Proposition~\ref{prop:no-mode-factor} bound $4 w_{\mathrm{far}}^2 + 4\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}})$ with zero exponential mode factor (Figure~\ref{fig:ssh}).
 \end{itemize}
 
