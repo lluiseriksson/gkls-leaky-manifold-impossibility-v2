@@ -215,11 +215,28 @@ def verify_theorem_2_5_ancilla() -> dict[str, object]:
     assert flow_total == a_local + flow_KSA >= a_local > 0
     assert gkls_apply(H_LSA + H_SA, jumps_LSA + jumps_KSA, Omega) != zeros(6, 6)
 
+    # Also verify Theorem 3.5 ancilla block-pinching bound on a perturbed entangled 6D state
+    # |psi_eps> = (3|0,0> + 2|1,1> + |2,0>)/sqrt(14) -> q = 1/14, 1-q = 13/14
+    v_eps = Matrix([3, 0, 0, 2, 1, 0])
+    Omega_eps = Rational(1, 14) * (v_eps * dag(v_eps))
+    P_SA = eye(6) - Q_SA
+    Omega_in = P_SA * Omega_eps * P_SA
+    diff_blk = Omega_eps - Omega_in
+    q_eps = simplify((Q_SA * Omega_eps).trace())
+    assert q_eps == Rational(1, 14)
+    # Exact trace norm of rank-2 Hermitian diff_blk via eigenvalues
+    ev_diff = diff_blk.eigenvals()
+    td_diff = simplify(sum(mult * sp.Abs(ev) for ev, mult in ev_diff.items()))
+    pinch_bound = q_eps + 2 * sqrt(q_eps * (1 - q_eps))
+    assert bool(simplify(pinch_bound - td_diff) >= 0)
+
     return {
         "a_local": str(a_local),
         "flow_local_lift": str(flow_local_lift),
         "flow_KSA": str(flow_KSA),
         "flow_total": str(flow_total),
+        "theorem_3_5_pinch_q": str(q_eps),
+        "theorem_3_5_pinch_td_le_bound": True,
     }
 
 

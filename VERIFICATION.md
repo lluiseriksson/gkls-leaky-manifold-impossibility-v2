@@ -3,13 +3,13 @@
 - **Manuscript:** *Exact Stabilization by Additive GKLS Control Is Impossible at a Leaky Boundary: Order-Optimal Accuracy-Rate Bounds and an SSH Control Horizon*
 - **Author:** Lluis Eriksson (`Independent Researcher, Östersund, Sweden`, `editor@airr.science`)
 - **Canonical AIRR Record:** <https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/>
-- **Code & Proofs Repository:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.1`)
+- **Code & Proofs Repository:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.2`)
 
 ## 1. Standalone Lean 4.36.0 Audit (L2)
 
 Compiled on Lean `4.36.0` with `lean -DwarningAsError=true` (zero Mathlib, zero external dependencies):
 - `src/lean/GKLSLeakyManifoldV2.lean`: exit code `0`, `0` warnings, `0` `sorry`, `0` `native_decide`.
-- `src/lean/AuditAxioms.lean`: all 14 exported theorems depend strictly on standard Lean core axioms `[propext, Classical.choice, Quot.sound]`:
+- `src/lean/AuditAxioms.lean`: all 15 exported theorems depend strictly on standard Lean core axioms `[propext, Classical.choice, Quot.sound]`:
   1. `GKLSLeakyManifoldV2.Mat.lemma_2_1_outward_flow_formula`
   2. `GKLSLeakyManifoldV2.Mat.lemma_2_1_outward_flow_nonneg`
   3. `GKLSLeakyManifoldV2.Mat.theorem_2_2_exact_no_cancellation`
@@ -19,11 +19,12 @@ Compiled on Lean `4.36.0` with `lean -DwarningAsError=true` (zero Mathlib, zero 
   7. `GKLSLeakyManifoldV2.corollary_3_3_stationary_corridor`
   8. `GKLSLeakyManifoldV2.theorem_3_2_corridor_duration_cap`
   9. `GKLSLeakyManifoldV2.corollary_3_4_finite_escape_time`
-  10. `GKLSLeakyManifoldV2.proposition_5_1_two_state_stationary`
-  11. `GKLSLeakyManifoldV2.proposition_5_2_two_state_hamiltonian_zero`
-  12. `GKLSLeakyManifoldV2.ssh_geometric_normalization`
-  13. `GKLSLeakyManifoldV2.proposition_7_1_ssh_sum_rules`
-  14. `GKLSLeakyManifoldV2.theorems_7_4_and_7_5_ssh_threshold`
+  10. `GKLSLeakyManifoldV2.theorem_3_5_ancilla_corridor_algebra`
+  11. `GKLSLeakyManifoldV2.proposition_5_1_two_state_stationary`
+  12. `GKLSLeakyManifoldV2.proposition_5_2_two_state_hamiltonian_zero`
+  13. `GKLSLeakyManifoldV2.ssh_geometric_normalization`
+  14. `GKLSLeakyManifoldV2.proposition_7_1_ssh_sum_rules`
+  15. `GKLSLeakyManifoldV2.theorems_7_4_and_7_5_ssh_threshold`
 
 ## 2. AST-Audited Zero-Float Exact SymPy Verifier
 

@@ -38,7 +38,9 @@
     "a_local": "57/100",
     "flow_local_lift": "57/100",
     "flow_KSA": "2/225",
-    "flow_total": "521/900"
+    "flow_total": "521/900",
+    "theorem_3_5_pinch_q": "1/14",
+    "theorem_3_5_pinch_td_le_bound": true
   },
   "lemma_4_1_and_theorems_4_2_4_3": {
     "reset_kraus_symbolic_identity": true,

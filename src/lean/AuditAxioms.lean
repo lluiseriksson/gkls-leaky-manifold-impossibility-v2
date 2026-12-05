@@ -9,6 +9,7 @@ import GKLSLeakyManifoldV2
 #print axioms GKLSLeakyManifoldV2.corollary_3_3_stationary_corridor
 #print axioms GKLSLeakyManifoldV2.theorem_3_2_corridor_duration_cap
 #print axioms GKLSLeakyManifoldV2.corollary_3_4_finite_escape_time
+#print axioms GKLSLeakyManifoldV2.theorem_3_5_ancilla_corridor_algebra
 #print axioms GKLSLeakyManifoldV2.proposition_5_1_two_state_stationary
 #print axioms GKLSLeakyManifoldV2.proposition_5_2_two_state_hamiltonian_zero
 #print axioms GKLSLeakyManifoldV2.ssh_geometric_normalization

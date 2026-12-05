@@ -3,7 +3,7 @@
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **Date:** 5 December 2026 (Version 2)  
 **Canonical Record:** <https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/>  
-**Verification Repository:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (tag `v1.0.1`)
+**Verification Repository:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (tag `v1.0.2`)
 
 ## Abstract
 
@@ -11,7 +11,7 @@ The tangent cone of finite-dimensional quantum state space at a rank-deficient d
 
 Under induced Hermitian trace-norm bounds $\|\mathcal{L}\|_{1\to 1} \le M$ and $\operatorname{ess\,sup}_{t\ge 0}\|\mathcal{K}_t\|_{1\to 1} \le \Gamma$, we prove the dynamic corridor inequality $\limsup_{t\to\infty}\|\sigma_t - \rho\|_1 \ge 2a/(M + \Gamma)$ without assuming convergence to a stationary state, together with an explicit finite escape-time bound. An autonomous Poisson-reset generator $\kappa\mathcal{R}_\rho$ supplies a matching inverse-rate upper bound: its unique stationary state $\sigma_\kappa$ is the exponential resolvent average of the uncontrolled orbit, its entire trajectory from $\rho$ remains within $\|\mathcal{L}(\rho)\|_1/\kappa$ of the target, and its stationary exterior population satisfies the explicit global non-asymptotic bound $|\operatorname{Tr}[Q\sigma_\kappa] - a/\kappa| \le \|\mathcal{L}^2(\rho)\|_1/(2\kappa^2)$ for all $\kappa > 0$. Thus the minimax high-rate additive Markovian accuracy obeys $E(\Gamma) = \Theta(\Gamma^{-1})$; no constant-optimality claim is made.
 
-For a self-contained one-particle dual-rail Su–Schrieffer–Heeger (SSH) family under a secular Davies generator with explicit Lamb shift and soft spectral filter $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$), we prove that $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$, the retained logical transition rate satisfies $s_\ell = \exp[-4m\ell + O(1)]$, and $\|\mathcal{L}_\ell(\rho_\ell)\|_1$ incurs no exponential mode-counting factor. We derive the exact controller-growth threshold $g_{\min} = \max\{0, 2m - q\}$: below the filter threshold $q = 2m$, retaining trace accuracy at the ideal logical scale $\exp[-4m\ell + o(\ell)]$ forces total autonomous correction intensity to grow exponentially with membrane width. All finite-dimensional algebraic cores are machine-checked in standalone zero-Mathlib Lean 4.36.0 (14 audited theorems, zero `sorry`, zero custom axioms) alongside an AST-audited zero-float SymPy verifier and seeded numerical diagnostics.
+For a self-contained one-particle dual-rail Su–Schrieffer–Heeger (SSH) family under a secular Davies generator with explicit Lamb shift and soft spectral filter $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$), we prove that $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$, the retained logical transition rate satisfies $s_\ell = \exp[-4m\ell + O(1)]$, and $\|\mathcal{L}_\ell(\rho_\ell)\|_1$ incurs no exponential mode-counting factor. We derive the exact controller-growth threshold $g_{\min} = \max\{0, 2m - q\}$: below the filter threshold $q = 2m$, retaining trace accuracy at the ideal logical scale $\exp[-4m\ell + o(\ell)]$ forces total autonomous correction intensity to grow exponentially with membrane width. All finite-dimensional algebraic cores are machine-checked in standalone zero-Mathlib Lean 4.36.0 (15 audited theorems, zero `sorry`, zero custom axioms) alongside an AST-audited zero-float SymPy verifier and seeded numerical diagnostics.
 
 ## Summary of Version 2 Improvements
 

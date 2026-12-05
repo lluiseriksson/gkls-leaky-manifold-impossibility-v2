@@ -1189,6 +1189,48 @@ theorem corollary_3_4_finite_escape_time (a M Gamma delta qt t : Rat)
   rw [Rat.div_def]
   grind
 
+/-- Theorem 3.5 (Ancilla-assisted dynamic corridor algebra):
+    With `s = √(2δ) ≥ 0` (`s^2 = 2δ`), `0 ≤ δ ≤ 2` (hence `δ ≤ s`), `a > 0`, `M ≥ 0`, `Γ ≥ 0`,
+    nonpositive drift `a - ((2M + Γ)/4)δ - (Γ/2)s ≤ 0` forces `2 a^2 ≤ (M + (3/2)Γ)^2 δ`. -/
+theorem theorem_3_5_ancilla_corridor_algebra (a M Gamma delta s : Rat)
+    (ha : (0 : Rat) < a) (hM : (0 : Rat) ≤ M) (hG : (0 : Rat) ≤ Gamma)
+    (hsq : s * s = 2 * delta) (hdle : delta ≤ s)
+    (hNonpos : a - ((2 * M + Gamma) / 4) * delta - (Gamma / 2) * s ≤ 0) :
+    2 * (a * a) ≤ (M + (3 / 2 : Rat) * Gamma) * (M + (3 / 2 : Rat) * Gamma) * delta := by
+  have hcoeff_nn : (0 : Rat) ≤ (2 * M + Gamma) / 4 := by
+    have h4 : (0 : Rat) < (4 : Rat)⁻¹ := Rat.inv_pos.mpr (by grind)
+    rw [Rat.div_def]
+    exact Rat.mul_nonneg (by grind) (by grind)
+  have hstep1 : ((2 * M + Gamma) / 4) * delta ≤ ((2 * M + Gamma) / 4) * s := by
+    have hdiff : (0 : Rat) ≤ ((2 * M + Gamma) / 4) * (s - delta) :=
+      Rat.mul_nonneg hcoeff_nn (by grind)
+    grind
+  have hlin : a ≤ ((2 * M + 3 * Gamma) / 4) * s := by
+    have hsum : ((2 * M + Gamma) / 4) * s + (Gamma / 2) * s = ((2 * M + 3 * Gamma) / 4) * s := by
+      rw [Rat.div_def, Rat.div_def, Rat.div_def]; grind
+    grind
+  have hlin_nn : (0 : Rat) ≤ ((2 * M + 3 * Gamma) / 4) * s := by grind
+  have hsq_ineq : a * a ≤ (((2 * M + 3 * Gamma) / 4) * s) * (((2 * M + 3 * Gamma) / 4) * s) := by
+    have h1 : (0 : Rat) ≤ (((2 * M + 3 * Gamma) / 4) * s - a) * (((2 * M + 3 * Gamma) / 4) * s + a) :=
+      Rat.mul_nonneg (by grind) (by grind)
+    grind
+  have h2 : 2 * (a * a) ≤ 2 * ((((2 * M + 3 * Gamma) / 4) * s) * (((2 * M + 3 * Gamma) / 4) * s)) := by
+    grind
+  have hrhs : 2 * ((((2 * M + 3 * Gamma) / 4) * s) * (((2 * M + 3 * Gamma) / 4) * s)) =
+              (M + (3 / 2 : Rat) * Gamma) * (M + (3 / 2 : Rat) * Gamma) * delta := by
+    have hfactor : ((2 * M + 3 * Gamma) / 4) = (1 / 2 : Rat) * (M + (3 / 2 : Rat) * Gamma) := by
+      rw [Rat.div_def]; grind
+    rw [hfactor]
+    have hrearr :
+        2 * ((((1 / 2 : Rat) * (M + (3 / 2 : Rat) * Gamma)) * s) *
+             (((1 / 2 : Rat) * (M + (3 / 2 : Rat) * Gamma)) * s)) =
+        (1 / 2 : Rat) * ((M + (3 / 2 : Rat) * Gamma) * (M + (3 / 2 : Rat) * Gamma)) * (s * s) := by
+      grind
+    rw [hrearr, hsq]
+    grind
+  rw [← hrhs]
+  exact h2
+
 /-- Proposition 5.1 (Exact two-state stationary error and inverse-rate defect). -/
 theorem proposition_5_1_two_state_stationary (lam mu kappa : Rat)
     (hDen : lam + mu + kappa ≠ 0) :

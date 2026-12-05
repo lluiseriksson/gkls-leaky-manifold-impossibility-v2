@@ -2,7 +2,7 @@
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **Canonical AIRR Record:** <https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/> (`v2`, 5 December 2026)  
-**Repository & Release Tag:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.1`)
+**Repository & Release Tag:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.2`)
 
 ## Overview
 
@@ -22,7 +22,7 @@ cd src/lean
 lean -DwarningAsError=true -o GKLSLeakyManifoldV2.olean GKLSLeakyManifoldV2.lean
 LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
 ```
-All 14 theorems compile with `0` warnings, `0` `sorry`, `0` `native_decide`, and depend solely on standard Lean core axioms `[propext, Classical.choice, Quot.sound]`.
+All 15 theorems compile with `0` warnings, `0` `sorry`, `0` `native_decide`, and depend solely on standard Lean core axioms `[propext, Classical.choice, Quot.sound]`.
 
 ### 2. Zero-Float Exact SymPy Verifier, Diagnostics, Figures, and Pytest
 ```bash
