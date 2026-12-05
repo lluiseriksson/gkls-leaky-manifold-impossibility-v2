@@ -7,51 +7,52 @@ editor@airr.science
 5 December 2026 (Version 2)
 Canonical AIRR Record: https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/
 Verification Repository: https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2
-(tag v1.0.4)
+(tag v1.0.5)
 Abstract
 The tangent cone of finite-dimensional quantum state space at a rank-deficient density
 matrix is characterized by a positive exterior block, and recent work identifies its directions
 with Gorini–Kossakowski–Sudarshan–Lindblad (GKLS) velocities. We derive a quantitative
-stabilization consequence of this boundary geometry. Let ρ be a finite-dimensional target
-density matrix with support projector P, set Q = 1 −P, and let an uncontrolled GKLS
-generator L have outward support-leakage rate a = Tr[QL(ρ)] > 0. Every additive GKLS
-controller K, including an arbitrary bounded measurable time-dependent controller, has its
-own nonnegative outward rate at ρ and therefore cannot cancel a: no finite-rate additive
-Markovian controller can hold an absolutely continuous trajectory at ρ on any nonzero
-time interval. The obstruction persists for arbitrary finite-dimensional autonomous ancillas
+stabilization consequence of this boundary geometry. Let ρ be a finite-dimensional target den-
+sity matrix with support projector P, set Q = 1 −P, and let an uncontrolled GKLS generator
+L have outward support-leakage rate a = Tr[QL(ρ)] > 0. Every additive GKLS controller
+K, including an arbitrary bounded measurable time-dependent controller, has its own non-
+negative outward rate at ρ and therefore cannot cancel a: no finite-rate additive Markovian
+controller can hold an absolutely continuous trajectory at ρ on any nonzero time interval. The
+obstruction persists for arbitrary finite-dimensional ancillas (autonomous or time-dependent)
 governed jointly by additive Markovian dynamics, provided the adverse system noise remains
 additive and local as L⊗idA. Under induced Hermitian trace-norm bounds ∥L∥1→1 ≤M and
 ess supt≥0 ∥Kt∥1→1 ≤ Γ, we prove the dynamic Cesàro time-average and asymptotic corridor
-inequality lim supt→∞∥σt −ρ∥1 ≥ lim infT→∞ 1 T ∫T 0 ∥σt −ρ∥1 dt ≥ 2a/(M + Γ) without
-assuming convergence to a stationary state, together with an explicit finite escape-time
-bound; for arbitrary finite-dimensional ancillas with joint budget ess supt≥0 ∥KSA(t)∥1→1 ≤ Γ,
-block pinching and Jensen’s inequality yield the unconditional ancilla-assisted corridor bound
+inequality lim supt→∞∥σt −ρ∥1 ≥ lim infT→∞ 1 T ∫T 0 ∥σt −ρ∥1 dt≥ 2a/(M + Γ) without as-
+suming convergence to a stationary state, together with an explicit finite escape-time bound;
+for arbitrary finite-dimensional ancillas with joint budget ess supt≥0 ∥KSA(t)∥1→1 ≤ Γ, block
+pinching and Jensen’s inequality yield the unconditional ancilla-assisted corridor bound
 lim supt→∞∥TrA(Ωt) −ρ∥1 ≥ lim infT→∞ 1 T ∫T 0 ∥TrA(Ωt) −ρ∥1 dt ≥ 2a2/(M + 3 2 Γ)2. An
 autonomous Poisson-reset generator κRρ supplies a matching inverse-rate upper bound: its
-unique stationary state σκ is the exponential resolvent average of the uncontrolled orbit,
-its entire trajectory from ρ remains within ∥L(ρ)∥1 /κ of the target, and its stationary
-exterior population satisfies the explicit global non-asymptotic bound |Tr[Qσκ] −a/κ|≤‖‖L2(ρ) ‖‖ 1 /(2κ2) for all κ > 0. Thus, for fixed L as Γ →∞, the system-only minimax
-additive Markovian accuracy obeys E(Γ) = Θ(Γ−1); no constant-optimality claim is made.
-For a self-contained one-particle dual-rail Su–Schrieffer–Heeger (SSH) family under a secular
-Davies generator with explicit Lamb shift and soft spectral filter εℓ = exp[−qℓ + o(ℓ)] >
-0 (q ≥ 0), we prove that aℓ = exp[−(2m + q)ℓ + o(ℓ)], the retained logical transition
-rate satisfies sℓ = exp[−4mℓ + O(1)], and ∥Lℓ(ρℓ)∥1 incurs no exponential mode-counting
-factor. For any target accuracy exponent β > 0, we derive universal lower and reset upper
-bounds on the controller-growth exponent g, which coincide for system-only additive GKLS
-controllers across all q≥ 0 at the logical-dissipator benchmark β = 4m with exact threshold
+unique stationary state σκ is the exponential resolvent average of the uncontrolled orbit, its en-
+tire trajectory from ρ remains within ∥L(ρ)∥1 /κ of the target, and its stationary exterior pop-
+ulation satisfies the explicit global non-asymptotic bound |Tr[Qσκ] −a/κ|≤
+‖‖L2(ρ) ‖‖ 1 /(2κ2) for all κ > 0. Thus, for fixed L as Γ →∞, the system-only minimax additive Markovian
+accuracy obeys E(Γ) = Θ(Γ−1); no constant-optimality claim is made. For a self-contained
+one-particle dual-rail Su–Schrieffer–Heeger (SSH) family under a secular Davies genera-
+tor with explicit Lamb shift and soft spectral filter εℓ = exp[−qℓ + o(ℓ)] > 0 (q ≥ 0),
+we prove that aℓ = exp[−(2m + q)ℓ + o(ℓ)], the retained logical transition rate satisfies
+sℓ = exp[−4mℓ + O(1)], and ∥Lℓ(ρℓ)∥1 incurs no exponential mode-counting factor. For
+any target accuracy exponent β > 0, we derive universal lower and reset upper bounds
+on the controller-growth exponent g, which coincide for system-only additive GKLS con-
+trollers across all q ≥ 0 at the logical-dissipator benchmark β = 4m with exact threshold
 gmin = max{0, 2m−q}: below q = 2m, retaining ideal logical-scale trace accuracy forces
 total system-only additive correction intensity to grow exponentially with membrane width
 (whereas for ancilla-assisted joint controllers, Theorem 3.5 yields the quadratically weaker
 necessity ganc ≥ max{0,β/2−(2m+q)}, which is vacuous at β = 4m). All finite-dimensional
 1
 AIRR.SCIENCE  ·  ARR-2026-4GJP1XS78A95XS6H v2  [Quantum Physics]  5 Dec 2026
-algebraic cores—specifically Lemma 2.1, the non-stationarity and outward-flow cores of
-Theorems 2.2 and 2.5 and Corollary 2.4, the Kraus reset identity of Lemma 4.1, and the
-rational corridor, ancilla-pinching, two-state, and SSH threshold inequalities—are machine-
-checked in standalone zero-Mathlib Lean 4.36.0 (15 audited theorems, zero sorry, zero
-custom axioms), while continuous-time Carathéodory integration and asymptotic logarithms
-are proved analytically; the proofs are accompanied by an AST-audited zero-float SymPy
-verifier and seeded numerical diagnostics.
+algebraic cores—specifically Lemma 2.1, the non-stationarity and outward-flow cores of The-
+orems 2.2 and 2.5 and Corollary 2.4, the Kraus reset identity of Lemma 4.1, and the rational
+corridor, ancilla-corridor, two-state, and SSH threshold inequalities—are machine-checked in
+standalone zero-Mathlib Lean 4.36.0 (15 audited theorems, zero sorry, zero custom axioms),
+while continuous-time Carathéodory integration, Schatten–Hölder pinching, and asymptotic
+logarithms are proved analytically; the proofs are accompanied by an AST-audited zero-float
+SymPy verifier and seeded numerical diagnostics.
 1 Problem and Contribution
 Engineered dissipation can prepare and stabilize pure and mixed quantum states [1, 2, 3, 4, 5, 6],
 and autonomous quantum error correction can suppress logical noise using always-on recovery
@@ -72,8 +73,8 @@ ingredients:
 1. Additive and ancilla-assisted no-cancellation (Section 2): converting the bound-
 ary tangent-cone sign into exact non-stationarity and non-invariance under arbitrary
 additive time-dependent GKLS controllers (Theorem 2.2, Corollary 2.4) and arbitrary
-finite-dimensional autonomous ancillas when adverse noise acts locally as L⊗ idA (Theo-
-rem 2.5).
+finite-dimensional ancillas (autonomous or time-dependent) when adverse noise acts locally
+as L⊗ idA (Theorem 2.5).
 2. Dynamiccorridorandfiniteescapetime(Section3): proving lim supt→∞∥σt −ρ∥1 ≥
 2a/(M + Γ) and an explicit escape-time ceiling for arbitrary bounded measurable time-
 dependent GKLS controllers without assuming convergence to a steady state (Theorem 3.2,
@@ -352,6 +353,10 @@ inequality to the concave function u↦→
 2 ¯dT ≥ 2M + 3Γ 4 · 1 T ∫ T 0 √ 2dtdt≥a− 1 T.
 Taking lim infT→∞ and squaring (for T > 1/a) yields 2 lim infT→∞ ¯dT ≥ 16a2/(2M + 3Γ)2, i.e.,
 (15).
+Note that (15) is a worst-case dimension-independent lower bound obtained by bounding
+off-diagonal system–ancilla coherences via √qt; its quadratic scaling Ω((a/Γ)2) should not
+be interpreted as evidence that ancillas can outperform the Θ(Γ−1) accuracy–rate scaling of
+Theorem 4.4 (whether ancillas can beat Γ−1 remains open; Section 11).
 4 Autonomous Achievability by Poisson Resetting
 We now show that the inverse-rate exponent Γ−1 in Theorem 3.2 is order-optimal, using the
 standard Poisson-reset construction [13, 14, 7]. Define the replacement channel Φρ(X) := Tr(X) ρ
@@ -364,6 +369,7 @@ Jij := √pi|i⟩⟨j|. Then ∑ i,j JijXJ† ij = Tr(X)ρ and ∑ i,j J† ijJi
 i,j D[Jij](X) = Φρ(X) −X = Rρ(X). For any Hermitian X, ∥Φρ(X)∥1 = |Tr X|∥ρ∥1 ≤∥X∥1,
 so ∥Rρ(X)∥1 ≤ 2 ∥X∥1.
 For any reset rate κ> 0, let S (κ) t := exp ( t(L + κRρ) ) be the autonomous reset semigroup.
+7
 Theorem 4.2 (Renewal representation and uniform corridor). For every initial density matrix
 σ0 and all t≥ 0,
 S (κ) t (σ0) = e−κtTt(σ0) +
@@ -374,7 +380,6 @@ In particular, if σ0 = ρ, then
 sup
 t≥0
 ‖‖‖S (κ) t (ρ) −ρ ‖‖‖ 1 ≤∥L(ρ)∥1 κ . (19)
-7
 Proof. Let Yt denote the right-hand side of (18). Clearly Y0 = σ0 and Tr(Yt) = e−κt+(1−e−κt) =
 1. Differentiating with respect to t and integrating by parts (using d dsTs = LTs) gives
 ˙Yt = −κe−κtTt(σ0) + e−κtLTt(σ0) + κe−κtTt(ρ) = (L + κRρ)(Yt),
@@ -397,7 +402,8 @@ For every κ> 0, the generator L + κRρ has the unique stationary density matri
 which satisfies ∥σκ −ρ∥1 ≤∥L(ρ)∥1 /κ. Moreover, for every κ> 0,
 ⏐⏐⏐⏐Tr[Qσκ] − a κ ⏐⏐⏐⏐≤ ‖‖L2(ρ) ‖‖ 1 2κ2 , (21)
 and hence Tr[Qσκ] = a/κ + O(κ−2) as κ→∞.
-Proof. For any two density matrices σ0,σ′ 0, the renewal formula (18) gives ‖‖‖S (κ) t (σ0) −S (κ) t (σ′ 0) ‖‖‖ 1 = e−κt‖‖Tt(σ0 −σ′ 0) ‖‖ 1 ≤e−κt‖‖σ0 −σ′ 0 ‖‖ 1 → 0.
+Proof. For any two density matrices σ0,σ′ 0, the renewal formula (18) gives
+‖‖‖S (κ) t (σ0) −S (κ) t (σ′ 0) ‖‖‖ 1 = e−κt‖‖Tt(σ0 −σ′ 0) ‖‖ 1 ≤e−κt‖‖σ0 −σ′ 0 ‖‖ 1 → 0.
 Hence σκ = limt→∞S (κ) t (ρ) is the unique stationary state, and taking t →∞ in (19) gives
 ∥σκ −ρ∥1 ≤∥L(ρ)∥1 /κ.
 For the global remainder bound (21), apply the exact second-order integral Taylor identity
@@ -417,22 +423,25 @@ and trace-zero for every u≥ 0. By Lemma 3.1 and contractivity ∥Tu∥1→1 �
 ‖‖‖Tu(L2(ρ)) ‖‖‖ 1 du≤ ‖‖L2(ρ) ‖‖ 1 4 t2 ∀t≥ 0.
 Multiplyingbyκe−κt andintegratingovert∈ [0,∞) using ∫∞ 0 κe−κttdt = κ−1 and ∫∞ 0 κe−κtt2 dt =
 2κ−2 yields (21) globally for all κ> 0.
-Theorem 4.4 (Order-optimal minimax inverse-rate law). Let a = aL(ρ) > 0 and Γ > 0. Define
-the minimax long-time error
+8
+Theorem 4.4 (Order-optimal minimax inverse-rate law). Let a = aL(ρ) > 0, Γ > 0, and fix
+any initial density matrix σ0. Define the minimax long-time error
 E(Γ) := inf
 Kt
 lim sup
 t→∞
 ∥σt −ρ∥1 , (22)
-where the infimum runs over all admissible rate-Γ additive Markovian controllers (7) and
-trajectories starting at σ0 = ρ. Then
+where the infimum runs over all admissible rate-Γ system-only additive Markovian controllers
+(7) and trajectories starting at σ0. Then
 2a
-M + Γ ≤E(Γ) ≤ 2 ∥L(ρ)∥1 Γ . (23)
-In particular, E(Γ) = Θ(Γ−1) as Γ →∞.
-8
-Proof. The lower bound is Theorem 3.2. For the upper bound, choose the autonomous reset
-controller K = κRρ with κ = Γ/2 > 0. Lemma 4.1 ensures ∥K∥1→1 ≤ 2κ = Γ, and Theorem 4.2
-yields lim supt→∞∥σt −ρ∥1 ≤∥L(ρ)∥1 /κ = 2 ∥L(ρ)∥1 /Γ.
+M + Γ ≤E(Γ) ≤ 2 ∥L(ρ)∥1 Γ , (23)
+independently of the initial state σ0. In particular, for fixed L, E(Γ) = Θ(Γ−1) as Γ →∞.
+Proof. The lower bound is Theorem 3.2 (which holds for every initial density matrix σ0). For the
+upper bound, choose the autonomous reset controller K = κRρ with κ = Γ/2 > 0. Lemma 4.1
+ensures ∥K∥1→1 ≤ 2κ = Γ, and Theorem 4.3 gives limt→∞
+‖‖‖S (κ) t (σ0) −σκ ‖‖‖ 1 = 0 for every σ0, so
+lim supt→∞
+‖‖‖S (κ) t (σ0) −ρ ‖‖‖ 1 = ∥σκ −ρ∥1 ≤∥L(ρ)∥1 /κ = 2 ∥L(ρ)∥1 /Γ.
 Remark 4.5 (The constant gap is genuine). In (23), the lower prefactor is governed by the
 exterior leakage rate a = Tr[QL(ρ)], whereas the reset upper prefactor is governed by the full
 target velocity ∥L(ρ)∥1. Their ratio ∥L(ρ)∥1 /a can be arbitrarily large when L drives strong
@@ -459,6 +468,7 @@ discontinuous in continuous time (Γ = ∞). Measurement-conditioned feedback ob
 nonlinear trajectory equation prior to unconditional averaging. A non-Markovian controller can
 return amplitude from bath memory. None contradicts Theorem 3.2 because none lies inside the
 additive rate-Γ GKLS class (7)–(8).
+9
 6 Uniform Families and Exponent Transfer
 Consider a family of finite-dimensional systems indexed by a scale parameter ℓ ∈ N, with
 targets ρℓ, support complements Qℓ = 1 −Pℓ, uncontrolled GKLS generators Lℓ having norms
@@ -487,7 +497,6 @@ upper bound
 gℓ + o(ℓ)
 ]
 , g≥ 0. (27)
-9
 Note that Theorem 3.2 applies pointwise at each fixed ℓ with width-dependent M = Mℓ; no
 ℓ-independent bound on Mℓ is required, permitting polynomial growth in ℓ from the number of
 one-particle Bohr frequency blocks.
@@ -527,6 +536,7 @@ r=0
 j=0
 (
 t1a† r,jbr,j + t2a† r,j+1br,j + h.c. ) , 0 <t1 <t2. (29)
+10
 Set ζ := t1/t2 ∈ (0, 1) and m := − log ζ > 0. Because Hℓ is bipartite with one excess A-site per
 rail, each rail supports an exact normalized zero-energy edge mode localized at j = 0:
 f† 0,r = Nℓ
@@ -546,7 +556,6 @@ B† 0
 )
 , where
 B : Cℓ → Cℓ+1 equals B = t2S + t1J0 for the two canonical isometries J0,S : Cℓ → Cℓ+1 given
-10
 by (J0v)j = vj (0 ≤ j < ℓ), (J0v)ℓ = 0, and (Sv)0 = 0, (Sv)j = vj−1 (1 ≤ j ≤ ℓ). Since
 ∥Sv∥2 = ∥J0v∥2 = ∥v∥2, the reverse triangle inequality gives
 ∥Bv∥2 = ∥t2Sv + t1J0v∥2 ≥t2 ∥Sv∥2 −t1 ∥J0v∥2 = (t2 −t1) ∥v∥2 ∀v∈ Cℓ. (32)
@@ -559,7 +568,11 @@ be any fixed logical density matrix supported on Pℓ (pure or mixed, with arbit
 ⟨0L|ρℓ|1L⟩). At boundary site x∈{0,...,ℓ}, consider the even number-conserving inter-rail
 transfer operator
 Sx := a† 1,xa0,x (33)
-and its adjoint S† x = a† 0,xa1,x.
+and its adjoint S† x = a† 0,xa1,x. In the membrane model below we place the bath coupling at the
+remote boundary x = ℓ, where the localized zero-mode tail is exponentially small (wfar ∼ζ 2ℓ),
+isolating the competition between exponential spatial suppression and soft spectral filtering (by
+contrast, local noise acting near the protected edge x = 0 has w0 = O(1) and produces O(1)
+leakage immediately).
 Proposition 7.1 (Exact logical and bulk sum rules). For the transfer operator Sx at any site
 x∈{0,...,ℓ},
 |⟨1L|Sx|0L⟩|2 = w2 x, ∑
@@ -578,6 +591,7 @@ u∗ xk|k, 1⟩ ) .
 Thus |⟨1L|Sx|0L⟩|2 = |ψx|4 = w2 x and ∑ k|⟨k, 1|Sx|0L⟩|2 = |ψx|2 ∑ k|uxk|2 = wx(1 −wx).
 Because the bulk sum equals ⟨0L|S† xQℓSx|0L⟩, it is invariant under arbitrary unitary rotations
 within degenerate bulk eigenspaces. By rail symmetry, S† x|1L⟩ obeys the same identities.
+11
 At the remote boundary x = ℓ, (31) and Proposition 7.1 directly give
 w2 far = exp [ −4mℓ + O(1) ] , wfar(1 −wfar) = exp [ −2mℓ + O(1) ] . (35)
 7.2 Secular Davies Generator, Explicit Lamb Shift, and Spectral Hypotheses
@@ -601,7 +615,6 @@ HLS,ℓ,X
 ∑
 ω∈Bℓ
 G(α) ℓ (ω) D [ A(α) ω ] (X), (37)
-11
 where G(α) ℓ (ω) ≥ 0 are the bath spectral densities and HLS,ℓ commutes with Hℓ (as holds
 automatically for the standard Davies Lamb shift HLS,ℓ = ∑ α,ωλ(α) ℓ (ω) (A(α) ω )†A(α) ω ). We impose
 the following width-uniform spectral hypotheses with soft filter profile εℓ = exp[−qℓ + o(ℓ)]
@@ -628,6 +641,7 @@ solely on the Bohr frequency ω, any bulk-to-bulk transition sharing ω ∈ spec
 automatically satisfies G(α) ℓ (ω) ≤g+εℓ ≤Gmax, while all remaining bulk Bohr frequencies
 (including near-zero intra-band spacings, where physical bath densities remain O(1)) are
 bounded uniformly by Gmax in Hypothesis (3).
+12
 • Zero-temperature (downward-only) baths: By chiral symmetry ΣzHℓΣz = −Hℓ, positive-
 and negative-energy bulk states carry identical Aℓ-site weights, so ∑ ω<0 ∥ΠωSℓ|0L⟩∥2 =
 1
@@ -643,7 +657,6 @@ shift. Moreover, A(+) ω Pℓ and A(−) ω Pℓ have orthogonal domains (|0L⟩
 ranges, giving
 ∥VωPℓ∥2 ∞ = max {‖‖‖A(+) ω Pℓ ‖‖‖ 2 ∞ , ‖‖‖A(−) ω Pℓ ‖‖‖ 2 ∞ } ≤ ‖‖‖A(+) ω Pℓ ‖‖‖ 2 ∞ + ‖‖‖A(−) ω Pℓ ‖‖‖ 2 ∞ ;
 consequently Propositions 7.2 and 7.3 hold with the exact same bounds and constants.
-12
 • Automatic Lamb-shift satisfaction: ForthestandardDaviesLambshiftHLS,ℓ = ∑ α,ωλ(α) ℓ (ω)(A(α) ω )†A(α) ω ,
 we have
 (A(+) ω )†A(+) ω Pℓ = ∥ΠωSℓ|0L⟩∥2 |0L⟩⟨0L|, (A(−) ω )†A(−) ω Pℓ = ‖‖‖ΠωS† ℓ |1L⟩ ‖‖‖ 2 |1L⟩⟨1L|.
@@ -679,6 +692,7 @@ aℓ =
 ∑
 ω∈Bℓ
 G(α) ℓ (ω) Tr [ QℓA(α) ω ρℓ(A(α) ω )†] .
+13
 For ω = 0, A(α) 0 Pℓ = Π0S(α) ℓ Π0 maps Pℓ into Pℓ, so QℓA(α) 0 Pℓ = 0. For ω̸= 0, A(+) ω Pℓ = ΠωSℓΠ0
 annihilates |1L⟩ (since Sℓ = a† 1,ℓa0,ℓ vanishes on rail 1), whereas A(−) ω Pℓ = ΠωS† ℓΠ0 annihilates
 |0L⟩. Moreover, Πω = QℓΠω for every ω̸= 0, so
@@ -697,7 +711,6 @@ and ΠωS† ℓ |1L⟩ live on orthogonal rails and have zero cross-term). Sinc
 and identically for S† ℓ |1L⟩ by Proposition 7.1. Applying g−εℓ ≤G(α) ℓ (ω) ≤g+εℓ and p0 + p1 = 1
 yields the first inequality in (40). The second inequality follows immediately from (39) and
 d−≤G(α) ℓ (0) ≤d+. Inserting (35) and εℓ = exp[−qℓ + o(ℓ)] yields (41).
-13
 Proposition 7.3 (No hidden exponential mode factor). Under the Davies generator (37) and
 spectral hypotheses (1)–(4), the target velocity obeys
 ∥Lℓ(ρℓ)∥1 ≤Cdw2 far + Ccεℓwfar(1 −wfar), (42)
@@ -738,6 +751,7 @@ o(ℓ)
 ]
 ,
 using |Bℓ| = O(ℓ2) and hypotheses (3)–(4).
+14
 7.4 Exact Autonomous Controller-Growth Threshold
 Theorem 7.4 (Necessary autonomous controller exponent). Assume the soft-filter hypothesis
 εℓ = exp[−qℓ + o(ℓ)] > 0 (q≥ 0) with Hypotheses (1)–(4) of Section 7.2, so aℓ > 0 obeys (41).
@@ -756,7 +770,6 @@ benchmark β = 4m,
 g≥ max{0, 2m−q}. (45)
 Moreover, for arbitrary finite-dimensional ancilla-assisted joint controllers KSA,ℓ(t) with ess supt≥0 ∥KSA,ℓ(t)∥1→1 ≤
 exp[gancℓ + o(ℓ)] (ganc ≥ 0), Theorem 3.5 yields ganc ≥ max{0,β/2 − (2m + q)}.
-14
 Proof. By Proposition 7.2 and Proposition 7.3, Lℓ satisfies (25) and (26) with α = 2m + q > 0.
 Theorem 6.1 implies that the achievable trace-error exponent cannot exceed 2m+q+g. Retaining
 (44) requires 2m+q +g≥β, i.e., g≥β−(2m+q); combining with g≥ 0 gives the general bound
@@ -799,6 +812,7 @@ q < 2m, no such controller family can retain long-time trace accuracy at the ide
 scale. In particular, this rules out any decomposition Kℓ(t) = ∑Nℓ j=1 Kℓ,j(t) where Nℓ and
 maxj ess supt≥0 ∥Kℓ,j(t)∥1→1 grow at most polynomially in ℓ, whether the terms are local or
 nonlocal.
+15
 Proof. The total induced-norm budget obeys (27) with g = 0, contradicting g ≥ 2m−q > 0
 in Theorem 7.4. For a polynomial sum of polynomially bounded terms, the triangle inequality
 verifies ess supt≥0 ∥Kℓ(t)∥1→1 ≤ poly(ℓ) ≤ exp[o(ℓ)].
@@ -811,7 +825,6 @@ rate (Γℓ = O(1), g = 0) retains ideal exp[−4mℓ + O(1)] accuracy (note tha
 aℓ = 0 so the lower bound of Theorem 7.4 is vacuous and only the achievability direction
 applies; without resetting, the logical dissipator sℓ ∼ e−4mℓ alone drives O(1) long-time
 error for generic logical targets ρℓ not coinciding with the logical steady state of Lℓ|Pℓ ).
-15
 • Threshold filter (q = 2m): A width-independent positive global reset rate remains
 sufficient to achieve the ideal exp[−4mℓ + o(ℓ)] scale; if in addition εℓ = exp[−2mℓ + O(1)],
 the multiplicative prefactor is O(1) and is governed by Cd, Cc, and the reset rate κ.
@@ -844,18 +857,6 @@ preparation costs. Conversely, a static energy bias can maintain small steady-st
 negligible steady dissipation once its preparation cost is excluded. Consequently, thermodynamic
 power laws scaling as a log(1/δ) require an explicit local-detailed-balance model and cannot be
 deduced from Theorem 4.4 alone.
-9 Formal Verification and Reproducible Numerical Diagnostics
-To eliminate every reproducibility gap of Version 1, all algebraic cores and diagnostic checks
-are backed by the public MIT-licensed verification repository (tag v1.0.4) with continuous
-integration at
-https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2.
-9.1 Standalone Zero-Mathlib Lean 4.36.0 Formalization
-Thefile src/lean/GKLSLeakyManifoldV2.lean (auditedby src/lean/AuditAxioms.lean)com-
-piles under lean -DwarningAsError=true on Lean 4.36.0 with zero external dependencies, zero
-sorry, zero native_decide, and zero custom axioms (every theorem depends solely on standard
-Lean core axioms [propext, Classical.choice, Quot.sound]). Working over exact Gaussian
-rationals Q[i] and arbitrary finite dimensions n,m∈ N, it machine-checks 15 theorems summa-
-rized in Table 1. Note honestly that continuous-time Carathéodory integration, Schatten–Hölder
 16
 Table 1: Summary of the 15 standalone Lean 4.36.0 theorems verified in
 GKLSLeakyManifoldV2.lean and audited via AuditAxioms.lean (0 warnings, 0 sorry,
@@ -877,6 +878,18 @@ Prop. 5.2 proposition_5_2_two_state_hamiltonian_zero Arbitrary 2 × 2 Hc over Q[
 Sec. 7.1 ssh_geometric_normalization Arbitrary width ℓ∈ N, ζ ∈ Q
 Prop. 7.1 proposition_7_1_ssh_sum_rules Exact logical w2, bulk w(1 −w)
 Thms. 7.4–7.5 theorems_7_4_and_7_5_ssh_threshold min(4m, 2m + q) + g≥ 4m ⇐⇒ g≥gmin
+9 Formal Verification and Reproducible Numerical Diagnostics
+To eliminate every reproducibility gap of Version 1, all algebraic cores and diagnostic checks
+are backed by the public MIT-licensed verification repository (tag v1.0.5) with continuous
+integration at
+https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2.
+9.1 Standalone Zero-Mathlib Lean 4.36.0 Formalization
+Thefile src/lean/GKLSLeakyManifoldV2.lean (auditedby src/lean/AuditAxioms.lean)com-
+piles under lean -DwarningAsError=true on Lean 4.36.0 with zero external dependencies, zero
+sorry, zero native_decide, and zero custom axioms (every theorem depends solely on standard
+Lean core axioms [propext, Classical.choice, Quot.sound]). Working over exact Gaussian
+rationals Q[i] and arbitrary finite dimensions n,m∈ N, it machine-checks 15 theorems summa-
+rized in Table 1. Note honestly that continuous-time Carathéodory integration, Schatten–Hölder
 inequalities, and real logarithms in Theorems 3.2, 3.5, 4.2, 4.3, and 6.1 are verified analyti-
 cally in Sections 3–6, while their finite-dimensional algebraic, matrix-trace, Kronecker-product,
 Kraus-reset, and rational-inequality cores are mechanized in Lean 4.
@@ -894,6 +907,7 @@ eigenvalue verification of the block-pinching bound ∥Ωϵ −PSAΩϵPSA∥1 
 √
 q(1 −q)
 at q = 1/14.
+17
 • Symbolic verification of Lemma 4.1 on a generic 3 × 3 matrix X, exact rational resolvent
 solution qκ = 2(156κ2+125κ+175) 5(144κ3+216κ2+245κ+111) for a 3-level coherent leaky model (a = 13/30), and
 exact algebraic verification of the global remainder bound (21) at κ∈{10, 50, 100, 1000}.
@@ -908,7 +922,42 @@ outputs in data/diagnostic_numerics.json (tested with pytest -W error):
 • Boundary cone and ancilla ensemble: Across 500 random 4D controllers (Gaussian
 Hermitian HK, two Frobenius-normalized complex Ginibre jumps with Exp(1) rates) added
 to a leaky noise generator (aL = 0.325), the smallest outward controller flow was 3.09×10−3
-17
+(no negative value occurred; maximum imaginary residual 4.54×10−17). Across 200 random
+6D (3 × 2) joint ancilla controllers with alocal = 0.57, the minimum total outward flow was
+0.57003 > 0.57.
+• Renewal identity and global remainder bound: On the 3-level coherent leaky
+model (a = 13/30, ∥L(ρ)∥1 ≈ 0.8667,
+‖‖L2(ρ) ‖‖ 1 ≈ 0.6056), direct matrix exponentiation
+exp[t(L + κRρ)](σ0) agreed with adaptive quadrature of (18) in Euclidean vector norm
+to 3.62 × 10−16. At κ = 104, the exact scaled defect |κ Tr(Qσκ) −a| = 3.0276 × 10−5 sat
+tightly beneath the global analytical bound
+‖‖L2(ρ) ‖‖ 1 /(2κ) = 3.0278 × 10−5 (Figure 1;
+this near-saturation occurs because
+⏐⏐Tr(QL2(ρ)) ⏐⏐≈ 1 2 ‖‖L2(ρ) ‖‖ 1 in this model, confirming
+that the prefactor 1/2 in (21) is asymptotically sharp). In Proposition 5.1 (λ = 0.25,µ =
+0.10,κ = 104), |κqκ −λ| = 8.75 × 10−6.
+• SSH diagonalization through width ℓ = 40: Direct numerical diagonalization for
+ζ = 0.6 (m ≈ 0.511) and ζ = 0.75 (m ≈ 0.288) achieved worst remote-weight errors
+5.55 × 10−17 and 8.33 × 10−17, worst wfar(1 −wfar) sum-rule residuals 2.08 × 10−17 and
+1.39 × 10−16, and worst Haar-random unitary bulk-basis invariance residuals 8.02 × 10−18
+and 1.73 × 10−17. At q = m, the exact Davies velocity ∥Lℓ(ρℓ)∥1 remained strictly below
+the Proposition 7.3 bound 4w2 far + 4εℓwfar(1 −wfar) with zero exponential mode factor
+(Figure 2).
+10 Relation to Prior Work
+The boundary geometry must be attributed first. Carlen and Maas [11] employ the positive
+exterior-block tangent condition in non-commutative optimal transport, and Cai, Govindarajan,
+and Junge [12] characterize the boundary tangent cone of quantum state space as the Hermitian
+trace-zero operators X with QXQ≥ 0 and prove that every such direction equals G(ρ) for some
+GKLS generator G. Lemma 2.1 is therefore an explicit jump-operator specialization of known
+geometry, not a new tangent-cone theorem.
+The quantum-control literature characterizes invariant and attractive Markovian subspaces
+and subsystems [1, 2] and constructs stabilizing Lindbladians for prescribed target states
+[3, 4, 5, 6], alongside dissipative Zeno stabilization [19] and decoherence-free subspaces [8].
+In particular, Ticozzi and Viola [1] establish necessary and sufficient algebraic conditions on
+(H,{Lj}) for a subspace or subsystem to be invariant and attractive under a single designed
+GKLS generator. Here we address the converse additive-disturbance question: fixing an adverse
+leaky generator L that violates subspace invariance at first order, we turn the one-sided boundary
+18
 101 102 103 104
 Controller norm budget Γ
 10−4
@@ -941,35 +990,35 @@ illustrating the Θ(Γ−1) minimax law and the genuine constant gap (Remark 4.5
 non-asymptotic remainder bound
 ‖‖L2(ρ) ‖‖ 1 /(2κ) (Theorem 4.3) compared with the exact 3-level
 defect |κ Tr(Qσκ) −a| and exact two-state saturation (Proposition 5.1).
-(no negative value occurred; maximum imaginary residual 4.54×10−17). Across 200 random
-6D (3 × 2) joint ancilla controllers with alocal = 0.57, the minimum total outward flow was
-0.57003 > 0.57.
-• Renewal identity and global remainder bound: On the 3-level coherent leaky
-model (a = 13/30, ∥L(ρ)∥1 ≈ 0.8667,
-‖‖L2(ρ) ‖‖ 1 ≈ 0.6056), direct matrix exponentiation
-exp[t(L + κRρ)](σ0) agreed with adaptive quadrature of (18) in Euclidean vector norm
-to 3.62 × 10−16. At κ = 104, the exact scaled defect |κ Tr(Qσκ) −a| = 3.0276 × 10−5 sat
-tightly beneath the global analytical bound
-‖‖L2(ρ) ‖‖ 1 /(2κ) = 3.0278 × 10−5 (Figure 1). In
-Proposition 5.1 (λ = 0.25,µ = 0.10,κ = 104), |κqκ −λ| = 8.75 × 10−6.
-• SSH diagonalization through width ℓ = 40: Direct numerical diagonalization for
-ζ = 0.6 (m ≈ 0.511) and ζ = 0.75 (m ≈ 0.288) achieved worst remote-weight errors
-5.55 × 10−17 and 8.33 × 10−17, worst wfar(1 −wfar) sum-rule residuals 2.08 × 10−17 and
-1.39 × 10−16, and worst Haar-random unitary bulk-basis invariance residuals 8.02 × 10−18
-and 1.73 × 10−17. At q = m, the exact Davies velocity ∥Lℓ(ρℓ)∥1 remained strictly below
-the Proposition 7.3 bound 4w2 far + 4εℓwfar(1 −wfar) with zero exponential mode factor
-(Figure 2).
-10 Relation to Prior Work
-The boundary geometry must be attributed first. Carlen and Maas [11] employ the positive
-exterior-block tangent condition in non-commutative optimal transport, and Cai, Govindarajan,
-and Junge [12] characterize the boundary tangent cone of quantum state space as the Hermitian
-trace-zero operators X with QXQ≥ 0 and prove that every such direction equals G(ρ) for some
-GKLS generator G. Lemma 2.1 is therefore an explicit jump-operator specialization of known
-geometry, not a new tangent-cone theorem.
-The quantum-control literature characterizes invariant and attractive Markovian subspaces
-and subsystems [1, 2] and constructs stabilizing Lindbladians for prescribed target states
-[3, 4, 5, 6], alongside dissipative Zeno stabilization [19] and decoherence-free subspaces [8].
-18
+geometry into an additive and ancilla-assisted no-cancellation obstruction, non-stationary Cesàro
+time-average and asymptotic corridor bounds, and an order-optimal minimax law.
+In autonomous quantum error correction, Shtanko et al. [7] derive logical error bounds in terms
+of noise and recovery rates; their global decoder has the algebraic replacement structure κ(R−id)
+already underlying our reset witness, and stochastic resetting provides the standard renewal
+formula[13,14]. Wedonotclaimtheresetgeneratororrenewalformulaasnew; weusethemsolely
+as an explicit achievability witness matching our universal dynamic lower bound. Our companion
+records [16,17] analyze discrete-cycle endpoint maintenance, thermodynamic restoration horizons,
+and rapid-replacement singularities for dual-rail SSH codes (where the microscopic leakage
+scale aℓ ∼e−(2m+q)ℓ governs bounded-latency refresh and exponent transmutation in discrete
+replacement cycles). The present paper is mathematically self-contained and addresses a distinct
+continuous-time control question: whether an always-on additive GKLS generator Kt can stabilize
+a leaky target continuously in time. Its incremental contributions beyond [16, 17] are the general
+finite-dimensional additive and ancilla-assisted no-cancellation theorems (Theorems 2.2 and
+2.5), the non-stationary system-only and ancilla-assisted dynamic corridor and escape-time
+bounds (Theorems 3.2 and 3.5, Corollary 3.4), the global non-asymptotic O(κ−2) Poisson-reset
+remainder and Θ(Γ−1) minimax law (Theorems 4.3–4.4), and the continuous-time autonomous
+GKLS controller-growth threshold (Theorems 7.4–7.5).
+11 Scope, Falsification, and Open Extensions
+Proved here. (i) Nonnegative outward support flow for every finite-dimensional GKLS
+generator at any positive semidefinite operator orthogonal to Q (Lemma 2.1); (ii) impossi-
+bility of exact additive Markovian cancellation at a leaky target, including arbitrary finite-
+dimensional autonomous ancillas under local adverse noise L⊗ idA (Theorems 2.2 and 2.5,
+Corollary 2.4); (iii) universal system-only dynamic corridor and finite escape-time lower bounds
+lim supt→∞∥σt −ρ∥1 ≥ 2a/(M + Γ) (Theorem 3.2, Corollaries 3.3–3.4), and the unconditional
+ancilla-assisted corridor bound lim supt→∞∥TrA(Ωt) −ρ∥1 ≥ 2a2/(M + 3 2 Γ)2 (Theorem 3.5);
+(iv) explicit autonomous Poisson-reset trajectory control and global non-asymptotic O(κ−2) leak-
+age expansion (Theorems 4.2–4.3); (v) the system-only minimax E(Γ) = Θ(Γ−1) accuracy–rate
+19
 0.0 0.5 1.0 1.5 2.0 2.5 3.0
 Normalized spectral filter exponent q/m
 0.0
@@ -1008,39 +1057,6 @@ gmin/m = max{0, 2 −q/m} (Theorems 7.4–7.5) separating the forbidden sub-thre
 (Corollary 7.6) from the globally reset-achievable region. (b) Exact numerical diagonalization
 through width ℓ = 40 (ζ = 0.6), confirming w2 far ∼ e−4mℓ, wfar(1 −wfar) ∼ e−2mℓ, and the
 mode-factor-free Davies velocity bound of Proposition 7.3.
-In particular, Ticozzi and Viola [1] establish necessary and sufficient algebraic conditions on
-(H,{Lj}) for a subspace or subsystem to be invariant and attractive under a single designed
-GKLS generator. Here we address the converse additive-disturbance question: fixing an adverse
-leaky generator L that violates subspace invariance at first order, we turn the one-sided boundary
-geometry into an additive and ancilla-assisted no-cancellation obstruction, non-stationary Cesàro
-time-average and asymptotic corridor bounds, and an order-optimal minimax law.
-In autonomous quantum error correction, Shtanko et al. [7] derive logical error bounds in terms
-of noise and recovery rates; their global decoder has the algebraic replacement structure κ(R−id)
-already underlying our reset witness, and stochastic resetting provides the standard renewal
-formula[13,14]. Wedonotclaimtheresetgeneratororrenewalformulaasnew; weusethemsolely
-as an explicit achievability witness matching our universal dynamic lower bound. Our companion
-records [16,17] analyze discrete-cycle endpoint maintenance, thermodynamic restoration horizons,
-and rapid-replacement singularities for dual-rail SSH codes (where the microscopic leakage
-scale aℓ ∼e−(2m+q)ℓ governs bounded-latency refresh and exponent transmutation in discrete
-replacement cycles). The present paper is mathematically self-contained and addresses a distinct
-continuous-time control question: whether an always-on additive GKLS generator Kt can stabilize
-a leaky target continuously in time. Its incremental contributions beyond [16, 17] are the general
-finite-dimensional additive and ancilla-assisted no-cancellation theorems (Theorems 2.2 and
-2.5), the non-stationary system-only and ancilla-assisted dynamic corridor and escape-time
-bounds (Theorems 3.2 and 3.5, Corollary 3.4), the global non-asymptotic O(κ−2) Poisson-reset
-remainder and Θ(Γ−1) minimax law (Theorems 4.3–4.4), and the continuous-time autonomous
-GKLS controller-growth threshold (Theorems 7.4–7.5).
-11 Scope, Falsification, and Open Extensions
-Proved here. (i) Nonnegative outward support flow for every finite-dimensional GKLS
-generator at any positive semidefinite operator orthogonal to Q (Lemma 2.1); (ii) impossi-
-bility of exact additive Markovian cancellation at a leaky target, including arbitrary finite-
-dimensional autonomous ancillas under local adverse noise L⊗ idA (Theorems 2.2 and 2.5,
-Corollary 2.4); (iii) universal system-only dynamic corridor and finite escape-time lower bounds
-lim supt→∞∥σt −ρ∥1 ≥ 2a/(M + Γ) (Theorem 3.2, Corollaries 3.3–3.4), and the unconditional
-19
-ancilla-assisted corridor bound lim supt→∞∥TrA(Ωt) −ρ∥1 ≥ 2a2/(M + 3 2 Γ)2 (Theorem 3.5);
-(iv) explicit autonomous Poisson-reset trajectory control and global non-asymptotic O(κ−2) leak-
-age expansion (Theorems 4.2–4.3); (v) the system-only minimax E(Γ) = Θ(Γ−1) accuracy–rate
 law for fixed L as Γ →∞ (Theorem 4.4); (vi) degeneracy-safe microscopic dual-rail SSH sum
 rules, bulk gap ≥t2 −t1, and Lamb-shift-complete Davies velocity bounds without exponential
 mode factors (Propositions 7.1–7.3); (vii) general target-exponent bounds and the exact logical-
@@ -1065,41 +1081,48 @@ witness Rρℓ in Theorem 7.5 by a quasi-local autonomous decoder preserving unk
 states with the same exponent gmin, or establish a genuinely locality-dependent lower bound
 incorporating Lieb–Robinson propagation constraints beyond the global triangle inequality of
 Corollary 7.6.
+20
 References
-[1] F. Ticozzi and L. Viola. Quantum Markovian subsystems: invariance, attractivity, and
-control. IEEE Transactions on Automatic Control, 53(9):2048–2063, 2008.
+[1] F. Ticozzi and L. Viola. Quantum Markovian subsystems: invariance, attractiv-
+ity, and control. IEEE Transactions on Automatic Control, 53(9):2048–2063, 2008.
+doi:10.1109/TAC.2008.929399.
 [2] F. Ticozzi and L. Viola. Analysis and synthesis of attractive quantum Markovian dynamics.
-Automatica, 45(9):2002–2009, 2009.
+Automatica, 45(9):2002–2009, 2009. arXiv:0809.0613 [quant-ph].
 [3] F. Ticozzi, S. G. Schirmer, and X. Wang. Stabilizing quantum states by constructive design
 of open quantum dynamics. IEEE Transactions on Automatic Control, 55(12):2901–2905,
-2010.
+2010. arXiv:0911.4156 [quant-ph].
 [4] F. Ticozzi and L. Viola. Stabilizing entangled states with quasi-local quantum dynamical
 semigroups. Philosophical Transactions of the Royal Society A, 370:5259–5269, 2012.
+arXiv:1112.4860 [quant-ph].
 [5] P. D. Johnson, F. Ticozzi, and L. Viola. General fixed points of quasi-local frustration-
 free quantum semigroups: from invariance to stabilization. Quantum Information &
-Computation, 16:657–699, 2016.
+Computation, 16:657–699, 2016. arXiv:1506.07756 [quant-ph].
 [6] S. Karuvade, P. D. Johnson, F. Ticozzi, and L. Viola. Generic pure quantum states as
 steady states of quasi-local dissipative dynamics. Journal of Physics A: Mathematical and
-Theoretical, 51:145301, 2018.
-20
+Theoretical, 51:145301, 2018. arXiv:1711.11142 [quant-ph].
 [7] O. Shtanko, Y.-J. Liu, S. Lieu, A. V. Gorshkov, and V. V. Albert. Bounds on autonomous
-quantum error correction. Quantum, 9:1804, 2025.
+quantum error correction. Quantum, 9:1804, 2025. arXiv:2308.16233 [quant-ph].
 [8] D. A. Lidar, I. L. Chuang, and K. B. Whaley. Decoherence-free subspaces for quantum
-computation. Physical Review Letters, 81:2594–2597, 1998.
+computation. Physical Review Letters, 81:2594–2597, 1998. arXiv:quant-ph/9807004.
 [9] V. Gorini, A. Kossakowski, and E. C. G. Sudarshan. Completely positive dynamical
 semigroups of N-level systems. Journal of Mathematical Physics, 17(5):821–825, 1976.
+doi:10.1063/1.522979.
 [10] G. Lindblad. On the generators of quantum dynamical semigroups. Communications in
-Mathematical Physics, 48(2):119–130, 1976.
+Mathematical Physics, 48(2):119–130, 1976. doi:10.1007/BF01608499.
 [11] E. A. Carlen and J. Maas. Non-commutative calculus, optimal transport and functional
 inequalities in dissipative quantum systems. Journal of Statistical Physics, 178:319–378,
-2020.
-[12] J. Cai, A. Govindarajan, and M. Junge. How far do Lindbladians go?, 2025.
-[13] M. R. Evans, S. N. Majumdar, and G. Schehr. Stochastic resetting and applications. Journal
-of Physics A: Mathematical and Theoretical, 53:193001, 2020.
-[14] G. Perfetto, F. Carollo, M. Magoni, and I. Lesanovsky. Designing non-equilibrium states of
-quantum matter through stochastic resetting. Physical Review B, 104:L180302, 2021.
+2020. doi:10.1007/s10955-019-02434-w.
+[12] J. Cai, A. Govindarajan, and M. Junge. How far do Lindbladians go? arXiv:2504.04883v2
+[quant-ph], 2025.
+[13] M. R. Evans, S. N. Majumdar, and G. Schehr. Stochastic resetting and applications.
+Journal of Physics A: Mathematical and Theoretical, 53:193001, 2020. arXiv:1910.07993
+[cond-mat.stat-mech].
+[14] G. Perfetto, F. Carollo, M. Magoni, and I. Lesanovsky. Designing non-equilibrium states
+of quantum matter through stochastic resetting. Physical Review B, 104:L180302, 2021.
+arXiv:2106.13761 [quant-ph].
 [15] W. P. Su, J. R. Schrieffer, and A. J. Heeger. Solitons in polyacetylene. Physical Review
-Letters, 42:1698–1701, 1979.
+Letters, 42:1698–1701, 1979. doi:10.1103/PhysRevLett.42.1698.
+21
 [16] L. Eriksson. Maintenance is not restoration: Endpoint no-go theorems, exact SSH resource
 horizons, and quantum rapid-replacement equality. AIRR.SCIENCE record ARR-2026-
 77MR0BB1E487CAYR, https://airr.science/papers/ARR-2026-77MR0BB1E487CAYR/,
@@ -1109,7 +1132,8 @@ filters and exponent transmutation in dual-rail SSH codes. AIRR.SCIENCE record A
 2026-2PYSR8HXMA8RD8RV, https://airr.science/papers/ARR-2026-2PYSR8HXMA8
 RD8RV/, 2026.
 [18] E. B. Davies. Markovian master equations. Communications in Mathematical Physics,
-39(2):91–110, 1974.
-[19] V. Popkov, S. Essink, C. Presilla, and G. Schütz. Effective quantum Zeno dynamics in
-dissipative quantum systems. Physical Review A, 98:052110, 2018.
-21
+39(2):91–110, 1974. doi:10.1007/BF01608389.
+[19] V. Popkov, S. Essink, C. Presilla, and G. Schütz. Effective quantum Zeno dynamics
+in dissipative quantum systems. Physical Review A, 98:052110, 2018. arXiv:1806.10422
+[quant-ph].
+22
