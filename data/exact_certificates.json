@@ -1,0 +1,152 @@
+{
+  "ast_audit": {
+    "file": "verify_zero_float.py",
+    "zero_float_passed": true,
+    "violations": []
+  },
+  "lemma_2_1_and_theorem_2_2": {
+    "hamiltonian_symbolic_outward_flow": "0",
+    "a_L": "13/25",
+    "controllers": {
+      "pure_recovery_2_to_0": {
+        "a_K": "0",
+        "a_L_plus_K": "13/25"
+      },
+      "full_recovery_Q_to_P": {
+        "a_K": "0",
+        "a_L_plus_K": "13/25"
+      },
+      "strong_hamiltonian": {
+        "a_K": "0",
+        "a_L_plus_K": "13/25"
+      },
+      "intra_code_dephasing": {
+        "a_K": "0",
+        "a_L_plus_K": "13/25"
+      },
+      "leaking_controller": {
+        "a_K": "3/7",
+        "a_L_plus_K": "166/175"
+      },
+      "mixed_coherent_dissipative": {
+        "a_K": "13/50",
+        "a_L_plus_K": "39/50"
+      }
+    }
+  },
+  "theorem_2_5_ancilla": {
+    "a_local": "57/100",
+    "flow_local_lift": "57/100",
+    "flow_KSA": "2/225",
+    "flow_total": "521/900"
+  },
+  "lemma_4_1_and_theorems_4_2_4_3": {
+    "reset_kraus_symbolic_identity": true,
+    "a_val": "13/30",
+    "q_kappa_exact": "2*(156*kappa**2 + 125*kappa + 175)/(5*(144*kappa**3 + 216*kappa**2 + 245*kappa + 111))",
+    "limit_kappa_q_kappa": "13/30",
+    "remainder_checks": {
+      "10": {
+        "exact_diff": "143093/50448300",
+        "exact_ratio_diff_over_inv_k2": "143093/504483"
+      },
+      "50": {
+        "exact_diff": "3325693/27828541500",
+        "exact_ratio_diff_over_inv_k2": "16628465/55657083"
+      },
+      "100": {
+        "exact_diff": "13189943/438553833000",
+        "exact_ratio_diff_over_inv_k2": "131899430/438553833"
+      },
+      "1000": {
+        "exact_diff": "1309086443/4326487353330000",
+        "exact_ratio_diff_over_inv_k2": "130908644300/432648735333"
+      }
+    }
+  },
+  "propositions_5_1_5_2": {
+    "q_stat": "lambda/(kappa + lambda + mu)",
+    "two_state_hamiltonian_flow": "0"
+  },
+  "ssh_exact_identities": {
+    "tested_zeta_values": [
+      "1/2",
+      "2/3",
+      "3/5"
+    ],
+    "tested_widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_exact_checks_passed": true,
+    "sample_certificates": [
+      {
+        "zeta": "1/2",
+        "ell": 1,
+        "w_far": "1/5",
+        "logical_sq": "1/25",
+        "bulk_sum": "4/25"
+      },
+      {
+        "zeta": "1/2",
+        "ell": 3,
+        "w_far": "1/85",
+        "logical_sq": "1/7225",
+        "bulk_sum": "84/7225"
+      },
+      {
+        "zeta": "1/2",
+        "ell": 6,
+        "w_far": "1/5461",
+        "logical_sq": "1/29822521",
+        "bulk_sum": "5460/29822521"
+      },
+      {
+        "zeta": "2/3",
+        "ell": 1,
+        "w_far": "4/13",
+        "logical_sq": "16/169",
+        "bulk_sum": "36/169"
+      },
+      {
+        "zeta": "2/3",
+        "ell": 3,
+        "w_far": "64/1261",
+        "logical_sq": "4096/1590121",
+        "bulk_sum": "76608/1590121"
+      },
+      {
+        "zeta": "2/3",
+        "ell": 6,
+        "w_far": "4096/953317",
+        "logical_sq": "16777216/908813302489",
+        "bulk_sum": "3888009216/908813302489"
+      },
+      {
+        "zeta": "3/5",
+        "ell": 1,
+        "w_far": "9/34",
+        "logical_sq": "81/1156",
+        "bulk_sum": "225/1156"
+      },
+      {
+        "zeta": "3/5",
+        "ell": 3,
+        "w_far": "729/24004",
+        "logical_sq": "531441/576192016",
+        "bulk_sum": "16967475/576192016"
+      },
+      {
+        "zeta": "3/5",
+        "ell": 6,
+        "w_far": "531441/381170791",
+        "logical_sq": "282429536481/145291171911565681",
+        "bulk_sum": "202287356803350/145291171911565681"
+      }
+    ]
+  }
+}

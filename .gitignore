@@ -1,0 +1,11 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.olean
+*_unstamped.pdf
+__pycache__/
+.pytest_cache/
+audit_out.txt

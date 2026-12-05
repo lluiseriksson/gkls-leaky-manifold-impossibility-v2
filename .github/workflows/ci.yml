@@ -1,0 +1,46 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Verify standalone zero-Mathlib Lean 4.36.0 formalization
+        working-directory: src/lean
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o GKLSLeakyManifoldV2.olean GKLSLeakyManifoldV2.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          ! grep -i "sorryAx" audit_out.txt
+          ! grep -i "native_decide" GKLSLeakyManifoldV2.lean
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy numpy scipy matplotlib pytest
+
+      - name: Run AST-audited zero-float SymPy verifier, diagnostics, figures, and pytest
+        run: |
+          python src/python/verify_zero_float.py
+          python src/python/diagnostic_numerics.py
+          python src/python/generate_figures.py
+          pytest -W error -v src/python/test_gkls_v2.py

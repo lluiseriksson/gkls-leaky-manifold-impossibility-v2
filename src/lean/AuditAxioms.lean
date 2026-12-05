@@ -1,0 +1,16 @@
+import GKLSLeakyManifoldV2
+
+#print axioms GKLSLeakyManifoldV2.Mat.lemma_2_1_outward_flow_formula
+#print axioms GKLSLeakyManifoldV2.Mat.lemma_2_1_outward_flow_nonneg
+#print axioms GKLSLeakyManifoldV2.Mat.theorem_2_2_exact_no_cancellation
+#print axioms GKLSLeakyManifoldV2.Mat.corollary_2_4_code_space_non_invariant
+#print axioms GKLSLeakyManifoldV2.Mat.theorem_2_5_ancilla_no_cancellation
+#print axioms GKLSLeakyManifoldV2.Mat.lemma_4_1_reset_generator_is_gkls
+#print axioms GKLSLeakyManifoldV2.corollary_3_3_stationary_corridor
+#print axioms GKLSLeakyManifoldV2.theorem_3_2_corridor_duration_cap
+#print axioms GKLSLeakyManifoldV2.corollary_3_4_finite_escape_time
+#print axioms GKLSLeakyManifoldV2.proposition_5_1_two_state_stationary
+#print axioms GKLSLeakyManifoldV2.proposition_5_2_two_state_hamiltonian_zero
+#print axioms GKLSLeakyManifoldV2.ssh_geometric_normalization
+#print axioms GKLSLeakyManifoldV2.proposition_7_1_ssh_sum_rules
+#print axioms GKLSLeakyManifoldV2.theorems_7_4_and_7_5_ssh_threshold
