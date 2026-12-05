@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you cite this work, please reference AIRR record ARR-2026-4GJP1XS78A95XS6H v2."
-title: "Exact Stabilization by Additive GKLS Control Is Impossible at a Leaky Boundary: Order-Optimal Accuracy-Rate Bounds and an SSH Control Horizon"
+title: "Exact Stabilization by Additive GKLS Control Is Impossible at a Leaky Boundary: Order-Optimal Accuracy-Rate Bounds and a Conditional Secular-Davies SSH Control Horizon"
 authors:
   - family-names: Eriksson
     given-names: Lluis
