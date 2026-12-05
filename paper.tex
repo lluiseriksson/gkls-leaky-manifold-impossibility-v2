@@ -67,7 +67,7 @@
 \begin{center}
 \footnotesize
 \textbf{Canonical AIRR Record:} \url{https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/}\\
-\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.7})
+\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.8})
 \end{center}
 \vspace{0.4em}
 
@@ -320,7 +320,7 @@ Now differentiate $q_t = \Tr[Q_{SA}\Omega_t]$ a.e.:
   + \Tr\bigl[Q_{SA}\cK_{SA}(t)(\Omega_t^{\mathrm{in}})\bigr]
   + \Tr\bigl[Q_{SA}\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})\bigr].
 \]
-The first term equals $a + \Tr[Q\cL(\sigma_t - \rho)] \ge a - \frac{M}{2}d_t$ by Lemma~\ref{lem:trace-zero}; the second term is nonnegative; in the third term, $\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})$ is Hermitian and trace-zero (because every GKLS generator is Hermiticity-preserving and trace-annihilating on all operators), so Lemma~\ref{lem:trace-zero} and $\indnorm{\cK_{SA}(t)} \le \Gamma$ a.e. yield
+The first term equals $a + \Tr[Q\cL(\sigma_t - \rho)] \ge a - \frac{M}{2}d_t$ by Lemma~\ref{lem:trace-zero}; the second term is nonnegative; in the third term, although $\Tr(\Omega_t - \Omega_t^{\mathrm{in}}) = q_t$ need not vanish, every GKLS generator satisfies $\Tr[\cK_{SA}(t)(X)] = 0$ for \emph{every} operator $X$, so $\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})$ is Hermitian and trace-zero. Applying Lemma~\ref{lem:trace-zero} and $\indnorm{\cK_{SA}(t)} \le \Gamma$ a.e. therefore yields
 \[
   \dot{q}_t \ge a - \frac{2M + \Gamma}{4}\,d_t - \frac{\Gamma}{\sqrt{2}}\,\sqrt{d_t} \qquad \text{for a.e. } t \ge 0,
 \]
@@ -617,16 +617,16 @@ so $V_\omega^\dagger = V_{-\omega}$ and $(A_\omega^{(+)})^\dagger = A_{-\omega}^
   \qquad H_{\mathrm{LS},\ell} := \sum_{\omega \in \cB_\ell} \lambda_\ell(\omega)\,V_\omega^\dagger V_\omega.
   \label{eq:davies-gen}
 \end{equation}
-Because $A_\omega^{(+)}$ maps rail $0$ to rail $1$ while $A_\omega^{(-)}$ maps rail $1$ to rail $0$, their ranges are orthogonal, forcing $(A_\omega^{(+)})^\dagger A_\omega^{(-)} = 0$ identically; hence $V_\omega^\dagger V_\omega = (A_\omega^{(+)})^\dagger A_\omega^{(+)} + (A_\omega^{(-)})^\dagger A_\omega^{(-)}$. Moreover, by exact rail-exchange symmetry of $H_\ell$ and $V_\ell$, on the logical code subspace $P_\ell = \Pi_{E=0}$ we have
+Because $A_\omega^{(+)}$ maps rail $0$ to rail $1$ while $A_\omega^{(-)}$ maps rail $1$ to rail $0$, their ranges are orthogonal, forcing $(A_\omega^{(+)})^\dagger A_\omega^{(-)} = 0$ identically; hence $V_\omega^\dagger V_\omega = (A_\omega^{(+)})^\dagger A_\omega^{(+)} + (A_\omega^{(-)})^\dagger A_\omega^{(-)}$. Moreover, each $V_\omega^\dagger V_\omega = \sum_E \Pi_E V_\ell \Pi_{E+\omega} V_\ell \Pi_E$ is energy-block diagonal (so $Q_\ell H_{\mathrm{LS},\ell} P_\ell = P_\ell H_{\mathrm{LS},\ell} Q_\ell = 0$), and by exact rail-exchange symmetry of $H_\ell$ and $V_\ell$, on the logical code subspace $P_\ell = \Pi_{E=0}$ we have
 \begin{equation}
   P_\ell V_\omega^\dagger V_\omega P_\ell
   = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 \bigl(\ketbra{0_L}{0_L} + \ketbra{1_L}{1_L}\bigr)
   = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 P_\ell,
   \label{eq:ls-commute}
 \end{equation}
-so $P_\ell H_{\mathrm{LS},\ell} P_\ell \propto P_\ell$ is a scalar multiple of the code projector. Consequently, \emph{without any assumption on dispersive bulk Lamb-shift decay}, the Davies Lamb shift satisfies $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically for every logical state $\rho_\ell$ supported on $P_\ell$.
+so $P_\ell H_{\mathrm{LS},\ell} P_\ell \propto P_\ell$ and $H_{\mathrm{LS},\ell}$ commutes with $P_\ell$. Consequently, \emph{without any assumption on dispersive bulk Lamb-shift decay}, the Davies Lamb shift satisfies $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically for every logical state $\rho_\ell$ supported on $P_\ell$.
 
-We impose three width-uniform spectral hypotheses with soft filter profile $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$; exact filtering corresponds to $\varepsilon_\ell = 0$):
+We impose three spectral hypotheses with soft filter profile $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$; exact filtering corresponds to $\varepsilon_\ell = 0$):
 \begin{enumerate}
   \item \textbf{Logical ($\omega = 0$) rate:} $0 < d_- \le G_\ell(0) \le d_+$, with width-independent constants $d_-, d_+$.
   \item \textbf{Zero-mode-to-bulk ($\omega \neq 0$) rates:} for every nonzero one-particle bulk energy $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$, the bath spectral density obeys $g_- \varepsilon_\ell \le G_\ell(\omega) \le g_+ \varepsilon_\ell$, with width-independent constants $0 < g_- \le g_+$.
@@ -693,7 +693,7 @@ Under the Hermitian-coupling Davies generator \eqref{eq:davies-gen} and spectral
   \trnorm{\cL_\ell(\rho_\ell)} \le C_d\,w_{\mathrm{far}}^2 + C_c\,\varepsilon_\ell\,w_{\mathrm{far}}(1 - w_{\mathrm{far}}),
   \label{eq:vel-bound}
 \end{equation}
-with width-independent constants $C_d := 2 d_+$ and $C_c := 2 g_+$ (or $4 d_+$ and $4 g_+$ for two separate directional baths). Moreover, the full induced norm satisfies the subexponential upper bound
+with width-independent constants $C_d := 2 d_+$ and $C_c := 2 g_+$ (or $C_d = 4 d_+ + 2\lambda_{d,+}$ and $C_c = 4 g_+ + 2\lambda_{c,+}$ for two separate directional baths satisfying the Remark above). Moreover, the full induced norm satisfies the subexponential upper bound
 \begin{equation}
   M_\ell := \indnorm{\cL_\ell} \le \exp\bigl[o(\ell)\bigr].
   \label{eq:M-ell-bound}
@@ -812,7 +812,7 @@ The controller budget $\Gamma = \esssup_t\indnorm{\cK_t}$ is an induced superope
 \section{Formal Verification and Reproducible Numerical Diagnostics}
 \label{sec:numerics}
 
-To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.7}) with continuous integration at\\
+To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.8}) with continuous integration at\\
 \centerline{\url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2}.}
 
 \subsection{Standalone Zero-Mathlib Lean 4.36.0 Formalization}
@@ -861,7 +861,7 @@ In addition, the diagnostic script \texttt{diagnostic\_numerics.py} (in \texttt{
 \begin{itemize}
   \item \textbf{Boundary cone and ancilla ensemble:} Across 500 random 4D controllers (Gaussian Hermitian $H_{\cK}$, two Frobenius-normalized complex Ginibre jumps with $\mathrm{Exp}(1)$ rates) added to a leaky noise generator ($a_{\cL} = 0.325$), the smallest outward controller flow was $3.09 \times 10^{-3}$ (no negative value occurred; maximum imaginary residual $4.54 \times 10^{-17}$). Across 200 random 6D ($3\times 2$) joint ancilla controllers with $a_{\mathrm{local}} = 0.57$, the minimum total outward flow was $0.57003 > 0.57$.
   \item \textbf{Renewal identity and global remainder bound:} On the 3-level coherent leaky model ($a = 13/30$, $\trnorm{\cL(\rho)} \approx 0.8667$, $\trnorm{\cL^2(\rho)} \approx 0.6056$), direct matrix exponentiation $\exp[t(\cL + \kappa\cR_\rho)](\sigma_0)$ agreed with adaptive quadrature of \eqref{eq:renewal} in Euclidean vector norm to $3.62 \times 10^{-16}$. At $\kappa = 10^4$, the exact scaled defect $\abs{\kappa\Tr(Q\sigma_\kappa) - a} = 3.0276 \times 10^{-5}$ sat tightly beneath the global analytical bound $\trnorm{\cL^2(\rho)}/(2\kappa) = 3.0278 \times 10^{-5}$ (Figure~\ref{fig:minimax}; this near-attainment occurs because $\abs{\Tr(Q\cL^2(\rho))} \approx \frac{1}{2}\trnorm{\cL^2(\rho)}$ in this 3-level instance). In Proposition~\ref{prop:two-state} ($\lambda = 0.25, \mu = 0.10, \kappa = 10^4$), $\abs{\kappa q_\kappa - \lambda} = 8.75 \times 10^{-6}$.
-  \item \textbf{SSH diagonalization through width $\ell = 40$:} Direct numerical diagonalization for $\zeta = 0.6$ ($m \approx 0.511$) and $\zeta = 0.75$ ($m \approx 0.288$) achieved worst remote-weight errors $5.55 \times 10^{-17}$ and $8.33 \times 10^{-17}$, worst $w_{\mathrm{far}}(1-w_{\mathrm{far}})$ sum-rule residuals $2.08 \times 10^{-17}$ and $1.39 \times 10^{-16}$, and worst Haar-random unitary bulk-basis invariance residuals $8.02 \times 10^{-18}$ and $1.73 \times 10^{-17}$. At $q = m$, the exact Davies velocity $\trnorm{\cL_\ell(\rho_\ell)}$ remained strictly below the Proposition~\ref{prop:no-mode-factor} bound $4 w_{\mathrm{far}}^2 + 4\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}})$ with zero exponential mode factor (Figure~\ref{fig:ssh}).
+  \item \textbf{SSH diagonalization through width $\ell = 40$:} Direct numerical diagonalization for $\zeta = 0.6$ ($m \approx 0.511$) and $\zeta = 0.75$ ($m \approx 0.288$) achieved worst remote-weight errors $5.55 \times 10^{-17}$ and $8.33 \times 10^{-17}$, worst $w_{\mathrm{far}}(1-w_{\mathrm{far}})$ sum-rule residuals $2.08 \times 10^{-17}$ and $1.39 \times 10^{-16}$, and worst Haar-random unitary bulk-basis invariance residuals $8.02 \times 10^{-18}$ and $1.73 \times 10^{-17}$. At $q = m$, the exact Davies velocity $\trnorm{\cL_\ell(\rho_\ell)}$ for the Hermitian coupling $V_\ell = S_\ell + S_\ell^\dagger$ ($d_+ = g_+ = 1$) remained strictly below the Proposition~\ref{prop:no-mode-factor} bound $2 w_{\mathrm{far}}^2 + 2\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}})$ with zero exponential mode factor (Figure~\ref{fig:ssh}).
 \end{itemize}
 
 \begin{figure}[t]

@@ -125,7 +125,7 @@ def make_fig2(data: dict, out_path: Path) -> None:
 
     # Panel (b): Exact SSH microscopic scaling through ell = 40 (zeta = 0.6)
     ax2.semilogy(ells, b_sum, "-", color=ORANGE, label=r"Unfiltered bulk sum $w_{\mathrm{far}}(1-w_{\mathrm{far}}) \sim e^{-2m\ell}$")
-    ax2.semilogy(ells, bnd_m, "--", color=VERMILION, label=r"Prop. 7.3 bound ($q=m$): $4w_{\mathrm{far}}^2 + 4\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}})$")
+    ax2.semilogy(ells, bnd_m, "--", color=VERMILION, label=r"Prop. 7.3 bound ($q=m$): $2w_{\mathrm{far}}^2 + 2\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}})$")
     ax2.semilogy(ells, vel_m, "o", color=BLUE, markersize=3.2, markevery=2, label=r"Exact $\|\mathcal{L}_\ell(\rho_\ell)\|_1$ ($q=m$, no mode factor)")
     ax2.semilogy(ells, w_sq, "-", color=TEAL, label=r"Ideal logical scale $w_{\mathrm{far}}^2 \sim e^{-4m\ell}$")
     ax2.set_xlabel(r"SSH membrane width $\ell$ ($\zeta = 0.6$, $m = -\log \zeta \approx 0.511$)")

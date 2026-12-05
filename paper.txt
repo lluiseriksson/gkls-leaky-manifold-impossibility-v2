@@ -7,7 +7,7 @@ editor@airr.science
 5 December 2026 (Version 2)
 Canonical AIRR Record: https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/
 Verification Repository: https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2
-(tag v1.0.7)
+(tag v1.0.8)
 Abstract
 The tangent cone of finite-dimensional quantum state space at a rank-deficient density
 matrix is characterized by a positive exterior block, and recent work identifies its directions
@@ -336,10 +336,10 @@ QL(σt)
 + Tr
 [
 QSAKSA(t)(Ωin t ) ] + Tr [ QSAKSA(t)(Ωt − Ωin t ) ] .
-The first term equals a + Tr[QL(σt − ρ)] ≥ a − M 2 dt by Lemma 3.1; the second term is
-nonnegative; in the third term, KSA(t)(Ωt − Ωin t ) is Hermitian and trace-zero (because every
-GKLS generator is Hermiticity-preserving and trace-annihilating on all operators), so Lemma 3.1
-and ∥KSA(t)∥1→1 ≤ Γ a.e. yield
+The first term equals a+Tr[QL(σt−ρ)] ≥a−M 2 dt by Lemma 3.1; the second term is nonnegative;
+in the third term, although Tr(Ωt − Ωin t ) = qt need not vanish, every GKLS generator satisfies
+Tr[KSA(t)(X)] = 0 for every operator X, so KSA(t)(Ωt − Ωin t ) is Hermitian and trace-zero.
+Applying Lemma 3.1 and ∥KSA(t)∥1→1 ≤ Γ a.e. therefore yields
 ˙qt ≥a− 2M + Γ 4 dt − Γ√ 2 √ dt for a.e. t≥ 0,
 which implies (16). Because 0 ≤dt ≤ 2 implies dt ≤√2dt for all t≥ 0, this relaxes the lower
 bound on ˙qt to
@@ -636,14 +636,15 @@ Vω
 ω∈Bℓ
 λℓ(ω) V† ωVω. (38)
 Because A(+) ω maps rail 0 to rail 1 while A(−) ω maps rail 1 to rail 0, their ranges are orthogonal,
-forcing (A(+) ω )†A(−) ω = 0 identically; hence V† ωVω = (A(+) ω )†A(+) ω + (A(−) ω )†A(−) ω . Moreover, by
+forcing (A(+) ω )†A(−) ω = 0 identically; hence V† ωVω = (A(+) ω )†A(+) ω + (A(−) ω )†A(−) ω . Moreover, each
+V† ωVω = ∑ E ΠEVℓΠE+ωVℓΠE is energy-block diagonal (so QℓHLS,ℓPℓ = PℓHLS,ℓQℓ = 0), and by
 exact rail-exchange symmetry of Hℓ and Vℓ, on the logical code subspace Pℓ = ΠE=0 we have
 PℓV† ωVωPℓ = ∥ΠωSℓ|0L⟩∥2 ( |0L⟩⟨0L| + |1L⟩⟨1L| ) = ∥ΠωSℓ|0L⟩∥2 Pℓ, (39)
-so PℓHLS,ℓPℓ ∝ Pℓ is a scalar multiple of the code projector. Consequently, without any
-assumption on dispersive bulk Lamb-shift decay, the Davies Lamb shift satisfies [HLS,ℓ,ρℓ] = 0
-identically for every logical state ρℓ supported on Pℓ.
-We impose three width-uniform spectral hypotheses with soft filter profile εℓ = exp[−qℓ+o(ℓ)]
-(q≥ 0; exact filtering corresponds to εℓ = 0):
+so PℓHLS,ℓPℓ ∝ Pℓ and HLS,ℓ commutes with Pℓ. Consequently, without any assumption on
+dispersive bulk Lamb-shift decay, the Davies Lamb shift satisfies [HLS,ℓ,ρℓ] = 0 identically for
+every logical state ρℓ supported on Pℓ.
+We impose three spectral hypotheses with soft filter profile εℓ = exp[−qℓ + o(ℓ)] (q≥ 0; exact
+filtering corresponds to εℓ = 0):
 1. Logical (ω = 0) rate: 0 <d−≤Gℓ(0) ≤d+, with width-independent constants d−,d+.
 2. Zero-mode-to-bulk (ω ̸= 0) rates: for every nonzero one-particle bulk energy ω ∈
 spec(Hℓ) \{0}, the bath spectral density obeys g−εℓ ≤ Gℓ(ω) ≤ g+εℓ, with width-
@@ -658,8 +659,8 @@ resonators whose selectivity grows with width ℓ, with q = 0 recovering a width
 unfiltered bath tail). Because all bulk energies lie in the width-independent band |ω|∈
 [t2 −t1,t2 + t1], at any fixed finite bath temperature Tbath = β−1 th > 0 the KMS detailed-
 balance factor Gℓ(−ω)/Gℓ(ω) = eβthω ∈ [e−βth(t1+t2),eβth(t1+t2)] is a width-independent
-Θ(1) constant; thus the two-sided envelope g−εℓ ≤ Gℓ(±ω) ≤ g+εℓ is fully compatible
 12
+Θ(1) constant; thus the two-sided envelope g−εℓ ≤ Gℓ(±ω) ≤ g+εℓ is fully compatible
 with thermal KMS baths. Note that if 2t1 > t2 −t1, intra-band bulk Bohr frequencies
 overlap spec(Hℓ) \{0}, so a single function Gℓ(ω) suppresses those coinciding bulk-to-bulk
 channels as well, while near-zero intra-band spacings remain O(1) and are bounded by
@@ -732,8 +733,9 @@ d−≤Gℓ(0) ≤d+. Inserting (35) and εℓ = exp[−qℓ + o(ℓ)] yields (4
 Proposition 7.3 (No hidden exponential mode factor). Under the Hermitian-coupling Davies
 generator (38) and spectral hypotheses (1)–(3), the target velocity obeys
 ∥Lℓ(ρℓ)∥1 ≤Cdw2 far + Ccεℓwfar(1 −wfar), (43)
-with width-independent constants Cd := 2d+ and Cc := 2g+ (or 4d+ and 4g+ for two separate
-directional baths). Moreover, the full induced norm satisfies the subexponential upper bound
+with width-independent constants Cd := 2d+ and Cc := 2g+ (or Cd = 4d+ + 2λd,+ and Cc =
+4g+ + 2λc,+ for two separate directional baths satisfying the Remark above). Moreover, the full
+induced norm satisfies the subexponential upper bound
 Mℓ := ∥Lℓ∥1→1 ≤ exp
 [
 o(ℓ)
@@ -899,7 +901,7 @@ Prop. 7.1 proposition_7_1_ssh_sum_rules Exact logical w2, bulk w(1 −w)
 Thms. 7.4–7.5 theorems_7_4_and_7_5_ssh_threshold min(4m, 2m + q) + g≥ 4m ⇐⇒ g≥gmin
 9 Formal Verification and Reproducible Numerical Diagnostics
 To eliminate every reproducibility gap of Version 1, all algebraic cores and diagnostic checks
-are backed by the public MIT-licensed verification repository (tag v1.0.7) with continuous
+are backed by the public MIT-licensed verification repository (tag v1.0.8) with continuous
 integration at
 https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2.
 9.1 Standalone Zero-Mathlib Lean 4.36.0 Formalization
@@ -958,9 +960,9 @@ Proposition 5.1 (λ = 0.25,µ = 0.10,κ = 104), |κqκ −λ| = 8.75 × 10−6.
 ζ = 0.6 (m ≈ 0.511) and ζ = 0.75 (m ≈ 0.288) achieved worst remote-weight errors
 5.55 × 10−17 and 8.33 × 10−17, worst wfar(1 −wfar) sum-rule residuals 2.08 × 10−17 and
 1.39 × 10−16, and worst Haar-random unitary bulk-basis invariance residuals 8.02 × 10−18
-and 1.73 × 10−17. At q = m, the exact Davies velocity ∥Lℓ(ρℓ)∥1 remained strictly below
-the Proposition 7.3 bound 4w2 far + 4εℓwfar(1 −wfar) with zero exponential mode factor
-(Figure 2).
+and 1.73 × 10−17. At q = m, the exact Davies velocity ∥Lℓ(ρℓ)∥1 for the Hermitian
+coupling Vℓ = Sℓ + S† ℓ (d+ = g+ = 1) remained strictly below the Proposition 7.3 bound
+2w2 far + 2εℓwfar(1 −wfar) with zero exponential mode factor (Figure 2).
 10 Relation to Prior Work
 The boundary geometry must be attributed first. Carlen and Maas [11] employ the positive
 exterior-block tangent condition in non-commutative optimal transport, and Cai, Govindarajan,
@@ -1069,7 +1071,7 @@ SSH membrane width ℓ (ζ = 0.6, m = −log ζ ≈ 0.511)
 Microscopic rate / trace-norm scale
 (b) Microscopic SSH Scaling (ℓ ≤ 40, Prop. 7.1–7.3)
 Unfiltered bulk sum wfar(1 − wfar) ∼ e−2mℓ
-Prop. 7.3 bound (q = m): 4w2 far + 4εℓwfar(1 − wfar)
+Prop. 7.3 bound (q = m): 2w2 far + 2εℓwfar(1 − wfar)
 Exact ‖ℓ(ρℓ)‖1 (q = m, no mode factor)
 Ideal logical scale w2 far ∼ e−4mℓ
 Figure 2: Dual-rail SSH autonomous control horizon (Section 7). (a) Exact phase boundary

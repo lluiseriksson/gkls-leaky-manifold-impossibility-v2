@@ -269,23 +269,19 @@ def check_ssh_diagonalization(rng: np.random.Generator) -> dict[str, object]:
                 max_basis_err = max(max_basis_err, abs(rot_sum - bulk_sum_exact))
 
             # Explicit Davies velocity ||L_ell(rho_ell)||_1 vs Proposition 7.3 bound
-            # Rail-symmetric bath: G^{(+)}(0) = G^{(-)}(0) = d0 = 1.0, G^{(\pm)}(omega!=0) = g0 * eps_ell
+            # Single Hermitian coupling V_ell = S_ell + S_ell^dag: G(0) = d0 = 1.0, G(omega!=0) = g0 * eps_ell
             # with g0 = 1.0, eps_ell = exp(-q * ell) at q = m = -log(zeta)
+            # On code space P_ell: V_0 P_ell = w_far * sigma_x (exact), and bulk crossing outputs
+            # orthogonal rail states with total trace eps_ell * w_far(1-w_far) while subtracting
+            # eps_ell * w_far(1-w_far) * rho_2 on P_ell!
             m_val = -math.log(zeta)
             eps_val = math.exp(-m_val * ell)  # q = m (soft tail, below threshold 2m)
-            # For rho_ell = 0.6|0_L><0_L| + 0.4|1_L><1_L| + 0.2(|0_L><1_L| + |1_L><0_L|):
-            # Logical dissipator on 2x2 code space (exact):
-            # L_log(rho) = w_far^2 * (D[|1><0|](rho) + D[|0><1|](rho))
-            # Bulk crossing (orthogonal sectors): each rail outputs diagonal bulk state of trace p_r w_far(1-w_far)
-            # and subtracts 1/2 w_far(1-w_far) {P_r, rho} = w_far(1-w_far) rho on code space!
             rho2 = np.array([[0.6, 0.2], [0.2, 0.4]], dtype=np.float64)
-            sig_p = np.array([[0.0, 0.0], [1.0, 0.0]])
-            sig_m = np.array([[0.0, 1.0], [0.0, 0.0]])
-            log_block = (w_far_exact**2) * (dissipator(sig_p, rho2) + dissipator(sig_m, rho2))
+            sig_x = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.float64)
+            log_block = (w_far_exact**2) * dissipator(sig_x, rho2)
             cross_code_block = -eps_val * bulk_sum_exact * rho2
-            # Total trace norm = ||log_block + cross_code_block||_1 + eps_val * bulk_sum_exact (bulk output block)
             vel_norm = trace_norm(log_block + cross_code_block) + eps_val * bulk_sum_exact
-            prop73_bound = 4.0 * (w_far_exact**2) + 4.0 * eps_val * bulk_sum_exact
+            prop73_bound = 2.0 * (w_far_exact**2) + 2.0 * eps_val * bulk_sum_exact
             assert vel_norm <= prop73_bound + 1e-15
 
             width_records.append({
