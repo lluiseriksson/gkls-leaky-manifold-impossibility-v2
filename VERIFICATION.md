@@ -3,7 +3,7 @@
 - **Manuscript:** *Exact Stabilization by Additive GKLS Control Is Impossible at a Leaky Boundary: Order-Optimal Accuracy-Rate Bounds and an SSH Control Horizon*
 - **Author:** Lluis Eriksson (`Independent Researcher, Östersund, Sweden`, `editor@airr.science`)
 - **Canonical AIRR Record:** <https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/>
-- **Code & Proofs Repository:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.0`)
+- **Code & Proofs Repository:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.1`)
 
 ## 1. Standalone Lean 4.36.0 Audit (L2)
 

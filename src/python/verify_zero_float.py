@@ -365,6 +365,19 @@ def verify_ssh_exact_identities() -> dict[str, object]:
             # 1. Exact zero-energy eigenstate: H1 v0 = 0
             assert H1 * v0 == zeros(2 * ell + 1, 1)
 
+            # 1b. Exact chiral symmetry Sigma_z H1 Sigma_z = -H1 and bulk gap B^T B - (t2-t1)^2 I >= 0
+            sigma_z = Matrix.diag(*[1 if idx % 2 == 0 else -1 for idx in range(2 * ell + 1)])
+            assert sigma_z * H1 * sigma_z + H1 == zeros(2 * ell + 1, 2 * ell + 1)
+            B = zeros(ell + 1, ell)
+            for j in range(ell):
+                B[j, j] = t1
+                B[j + 1, j] = t2
+            gap_mat = B.T * B - (t2 - t1) ** 2 * eye(ell)
+            # Verify gap_mat is strictly positive definite (hence sigma_min(B) > t2 - t1) via exact LDL^T pivots
+            L_mat, D_mat = gap_mat.LDLdecomposition()
+            for j in range(ell):
+                assert simplify(D_mat[j, j]) > 0
+
             # 2. Exact normalization N_ell^2 = (1 - zeta^2)/(1 - zeta^{2*ell+2})
             norm_sq = simplify((dag(v0) * v0)[0, 0])
             N_sq = simplify((1 - zeta**2) / (1 - zeta ** (2 * ell + 2)))

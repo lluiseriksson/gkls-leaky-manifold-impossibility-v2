@@ -67,12 +67,12 @@
 \begin{center}
 \footnotesize
 \textbf{Canonical AIRR Record:} \url{https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/}\\
-\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.0})
+\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.1})
 \end{center}
 \vspace{0.4em}
 
 \begin{abstract}
-The tangent cone of finite-dimensional quantum state space at a rank-deficient density matrix is characterized by a positive exterior block, and recent work identifies its directions with Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) velocities. We derive a quantitative stabilization consequence of this boundary geometry. Let $\rho$ be a finite-dimensional target density matrix with support projector $P$, set $Q = \1 - P$, and let an uncontrolled GKLS generator $\cL$ have outward support-leakage rate $a = \Tr[Q\cL(\rho)] > 0$. Every additive GKLS controller $\cK$, including an arbitrary bounded measurable time-dependent controller, has its own nonnegative outward rate at $\rho$ and therefore cannot cancel $a$: no finite-rate additive Markovian controller can hold an absolutely continuous trajectory at $\rho$ on any nonzero time interval. The obstruction persists for arbitrary finite-dimensional autonomous ancillas governed jointly by additive Markovian dynamics, provided the adverse system noise remains additive and local as $\cL \otimes \id_A$. Under induced Hermitian trace-norm bounds $\indnorm{\cL} \le M$ and $\esssup_{t\ge 0}\indnorm{\cK_t} \le \Gamma$, we prove the dynamic corridor inequality $\limsup_{t\to\infty}\trnorm{\sigma_t - \rho} \ge 2a/(M + \Gamma)$ without assuming convergence to a stationary state, together with an explicit finite escape-time bound. An autonomous Poisson-reset generator $\kappa\cR_\rho$ supplies a matching inverse-rate upper bound: its unique stationary state $\sigma_\kappa$ is the exponential resolvent average of the uncontrolled orbit, its entire trajectory from $\rho$ remains within $\trnorm{\cL(\rho)}/\kappa$ of the target, and its stationary exterior population satisfies the explicit global non-asymptotic bound $\abs{\Tr[Q\sigma_\kappa] - a/\kappa} \le \trnorm{\cL^2(\rho)}/(2\kappa^2)$ for all $\kappa > 0$. Thus the minimax high-rate additive Markovian accuracy obeys $E(\Gamma) = \Theta(\Gamma^{-1})$; no constant-optimality claim is made. For a self-contained one-particle dual-rail Su--Schrieffer--Heeger (SSH) family under a secular Davies generator with explicit Lamb shift and soft spectral filter $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$), we prove that $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$, the retained logical transition rate satisfies $s_\ell = \exp[-4m\ell + O(1)]$, and $\trnorm{\cL_\ell(\rho_\ell)}$ incurs no exponential mode-counting factor. We derive the exact controller-growth threshold $g_{\min} = \max\{0, 2m - q\}$: below the filter threshold $q = 2m$, retaining trace accuracy at the ideal logical scale $\exp[-4m\ell + o(\ell)]$ forces total autonomous correction intensity to grow exponentially with membrane width. All finite-dimensional algebraic cores---including arbitrary-dimension Lemma~2.1, Theorem~2.2, Corollary~2.4, Theorem~2.5, and Lemma~4.1---are machine-checked in standalone zero-Mathlib Lean~4.36.0 (14 audited theorems, zero \texttt{sorry}, zero custom axioms) alongside an AST-audited zero-float SymPy verifier and seeded numerical diagnostics.
+The tangent cone of finite-dimensional quantum state space at a rank-deficient density matrix is characterized by a positive exterior block, and recent work identifies its directions with Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) velocities. We derive a quantitative stabilization consequence of this boundary geometry. Let $\rho$ be a finite-dimensional target density matrix with support projector $P$, set $Q = \1 - P$, and let an uncontrolled GKLS generator $\cL$ have outward support-leakage rate $a = \Tr[Q\cL(\rho)] > 0$. Every additive GKLS controller $\cK$, including an arbitrary bounded measurable time-dependent controller, has its own nonnegative outward rate at $\rho$ and therefore cannot cancel $a$: no finite-rate additive Markovian controller can hold an absolutely continuous trajectory at $\rho$ on any nonzero time interval. The obstruction persists for arbitrary finite-dimensional autonomous ancillas governed jointly by additive Markovian dynamics, provided the adverse system noise remains additive and local as $\cL \otimes \id_A$. Under induced Hermitian trace-norm bounds $\indnorm{\cL} \le M$ and $\esssup_{t\ge 0}\indnorm{\cK_t} \le \Gamma$, we prove the dynamic corridor inequality $\limsup_{t\to\infty}\trnorm{\sigma_t - \rho} \ge 2a/(M + \Gamma)$ without assuming convergence to a stationary state, together with an explicit finite escape-time bound. An autonomous Poisson-reset generator $\kappa\cR_\rho$ supplies a matching inverse-rate upper bound: its unique stationary state $\sigma_\kappa$ is the exponential resolvent average of the uncontrolled orbit, its entire trajectory from $\rho$ remains within $\trnorm{\cL(\rho)}/\kappa$ of the target, and its stationary exterior population satisfies the explicit global non-asymptotic bound $\abs{\Tr[Q\sigma_\kappa] - a/\kappa} \le \trnorm{\cL^2(\rho)}/(2\kappa^2)$ for all $\kappa > 0$. Thus the minimax high-rate additive Markovian accuracy obeys $E(\Gamma) = \Theta(\Gamma^{-1})$; no constant-optimality claim is made. For a self-contained one-particle dual-rail Su--Schrieffer--Heeger (SSH) family under a secular Davies generator with explicit Lamb shift and soft spectral filter $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ ($q \ge 0$), we prove that $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$, the retained logical transition rate satisfies $s_\ell = \exp[-4m\ell + O(1)]$, and $\trnorm{\cL_\ell(\rho_\ell)}$ incurs no exponential mode-counting factor. We derive the exact controller-growth threshold $g_{\min} = \max\{0, 2m - q\}$: below the filter threshold $q = 2m$, retaining trace accuracy at the ideal logical scale $\exp[-4m\ell + o(\ell)]$ forces total autonomous correction intensity to grow exponentially with membrane width. All finite-dimensional algebraic cores---specifically Lemma~2.1, the non-stationarity and outward-flow cores of Theorems~2.2 and~2.5 and Corollary~2.4, the Kraus reset identity of Lemma~4.1, and the rational corridor, two-state, and SSH threshold inequalities---are machine-checked in standalone zero-Mathlib Lean~4.36.0 (14 audited theorems, zero \texttt{sorry}, zero custom axioms), while continuous-time Carath\'eodory integration and asymptotic logarithms are proved analytically; the proofs are accompanied by an AST-audited zero-float SymPy verifier and seeded numerical diagnostics.
 \end{abstract}
 
 \section{Problem and Contribution}
@@ -110,7 +110,7 @@ where $\trnorm{X} = \Tr\sqrt{X^\dagger X}$ denotes the trace norm and $\opnorm{X
 
 \begin{lemma}[Explicit jump formula for the tangent-cone sign \cite{CarlenMaas2020,Cai2025}]
 \label{lem:tangent-cone}
-Let $\cG$ be a finite-dimensional GKLS generator \cite{Gorini1976,Lindblad1976},
+Let $\rho$ be a density matrix on a finite-dimensional Hilbert space $\cH$, let $Q$ be any orthogonal projector ($Q = Q^\dagger = Q^2$) satisfying $Q\rho = \rho Q = 0$ (in particular, $Q = \1 - \supp(\rho)$ is the maximal such projector), and let $\cG$ be a finite-dimensional GKLS generator \cite{Gorini1976,Lindblad1976},
 \begin{equation}
   \cG(X) = -i[H, X] + \sum_{j=1}^{r} \gamma_j\,\cD[L_j](X),
   \qquad \cD[L](X) := L X L^\dagger - \tfrac{1}{2}\{L^\dagger L, X\},
@@ -118,22 +118,22 @@ Let $\cG$ be a finite-dimensional GKLS generator \cite{Gorini1976,Lindblad1976},
 \end{equation}
 with $H = H^\dagger$ and $\gamma_j \ge 0$. Then
 \begin{equation}
-  a_{\cG}(\rho)
+  \Tr\bigl[Q\cG(\rho)\bigr]
   = \sum_{j=1}^{r} \gamma_j \Tr\bigl[Q L_j \rho L_j^\dagger\bigr]
   = \sum_{j=1}^{r} \gamma_j \norm{Q L_j \sqrt{\rho}}_2^2 \ge 0,
   \label{eq:jump-flow}
 \end{equation}
-where $\norm{A}_2 = (\Tr(A^\dagger A))^{1/2}$ is the Hilbert--Schmidt norm. If $\rho$ is faithful on $P$, then $a_{\cG}(\rho) = 0$ if and only if $Q L_j P = 0$ for every jump $j$ with $\gamma_j > 0$.
+where $\norm{A}_2 = (\Tr(A^\dagger A))^{1/2}$ is the Hilbert--Schmidt norm. When $Q = \1 - P$ with $P = \supp(\rho)$ (on which $\rho$ is automatically strictly positive in finite dimension), equality $a_{\cG}(\rho) = 0$ holds if and only if $Q L_j P = 0$ for every jump $j$ with $\gamma_j > 0$.
 \end{lemma}
 
 \begin{proof}
-Since $P = \supp(\rho)$ and $Q = \1 - P$, we have $Q\rho = \rho Q = 0$. Cyclicity of the trace yields $\Tr(Q H \rho) = \Tr(\rho Q H) = 0$ and $\Tr(Q \rho H) = 0$, so the Hamiltonian commutator $-i[H,\rho]$ contributes zero to $\Tr[Q\cG(\rho)]$. By the same identity, $\Tr[Q \{L_j^\dagger L_j, \rho\}] = 0$ for each $j$. Using $Q = Q^\dagger Q$ and $\rho = \sqrt{\rho}\sqrt{\rho}$, the remaining terms satisfy
+Because $Q\rho = \rho Q = 0$, cyclicity of the trace yields $\Tr(Q H \rho) = \Tr(\rho Q H) = 0$ and $\Tr(Q \rho H) = 0$, so the Hamiltonian commutator $-i[H,\rho]$ contributes zero to $\Tr[Q\cG(\rho)]$. By the same identity, $\Tr[Q \{L_j^\dagger L_j, \rho\}] = 0$ for each $j$. Using $Q = Q^\dagger Q$ and $\rho = \sqrt{\rho}\sqrt{\rho}$, the remaining terms satisfy
 \[
   \Tr[Q L_j \rho L_j^\dagger]
   = \Tr\bigl[(Q L_j \sqrt{\rho})(Q L_j \sqrt{\rho})^\dagger\bigr]
   = \norm{Q L_j \sqrt{\rho}}_2^2 \ge 0.
 \]
-If $\rho$ is faithful on $P$, then $\sqrt{\rho}$ is invertible on the range of $P$, so $Q L_j \sqrt{\rho} = 0$ if and only if $Q L_j P = 0$.
+When $P = \supp(\rho)$ and $Q = \1 - P$, finite dimensionality guarantees that $\sqrt{\rho}$ is invertible on the range of $P$, so $Q L_j \sqrt{\rho} = 0$ if and only if $Q L_j P = 0$.
 \end{proof}
 
 \begin{theorem}[Exact Markovian no-cancellation]
@@ -182,7 +182,7 @@ Consequently, no finite-dimensional joint additive Markovian controller can sust
 \end{theorem}
 
 \begin{proof}
-Because $\Omega \ge 0$ and $\Tr[(Q \otimes \1_A)\Omega] = \Tr[Q \Tr_A(\Omega)] = \Tr(Q\rho) = 0$, the positive semidefinite operator $(Q \otimes \1_A)\Omega(Q \otimes \1_A)$ has zero trace and hence vanishes. Taking $\sqrt{\Omega}$ gives $\norm{(Q \otimes \1_A)\sqrt{\Omega}}_2^2 = 0$, so $(Q \otimes \1_A)\Omega = \Omega(Q \otimes \1_A) = 0$. Applying Lemma~\ref{lem:tangent-cone} on $\cH \otimes \cH_A$ with orthogonal projector $Q \otimes \1_A$ yields $\Tr[(Q \otimes \1_A)\cK_{SA}(t)(\Omega)] \ge 0$. Meanwhile, partial-trace reduction of the local superoperator gives
+Because $\Omega \ge 0$ and $\Tr[(Q \otimes \1_A)\Omega] = \Tr[Q \Tr_A(\Omega)] = \Tr(Q\rho) = 0$, the positive semidefinite operator $(Q \otimes \1_A)\Omega(Q \otimes \1_A)$ has zero trace and hence vanishes. Taking $\sqrt{\Omega}$ gives $\norm{(Q \otimes \1_A)\sqrt{\Omega}}_2^2 = 0$, so $(Q \otimes \1_A)\Omega = \Omega(Q \otimes \1_A) = 0$. Applying Lemma~\ref{lem:tangent-cone} on $\cH \otimes \cH_A$ with the orthogonal projector $Q \otimes \1_A$ (which satisfies $(Q\otimes\1_A)\Omega = \Omega(Q\otimes\1_A) = 0$, even when $\supp(\Omega)$ is strictly smaller than $P\otimes\cH_A$) yields $\Tr[(Q \otimes \1_A)\cK_{SA}(t)(\Omega)] \ge 0$. Meanwhile, partial-trace reduction of the local superoperator gives
 \[
   \Tr\bigl[(Q \otimes \1_A)(\cL \otimes \id_A)(\Omega)\bigr]
   = \Tr\bigl[Q\,\cL(\Tr_A\Omega)\bigr]
@@ -271,6 +271,8 @@ Assume $\sigma_0 = \rho$ and choose $0 \le \delta < 2a/(M + \Gamma)$. Then any a
 \begin{proof}
 While $\trnorm{\sigma_s - \rho} \le \delta$ on $[0, t]$, integrating \eqref{eq:local-drift} from $q_0 = \Tr(Q\rho) = 0$ gives $q_t \ge ct$ with $c = a - \tfrac{1}{2}(M + \Gamma)\delta > 0$. On the other hand, since $\sigma_t - \rho$ is Hermitian and trace-zero, Lemma~\ref{lem:trace-zero} gives $q_t = \Tr[Q(\sigma_t - \rho)] \le \tfrac{1}{2}\trnorm{\sigma_t - \rho} \le \delta/2$. Hence $ct \le \delta/2$, which rearranges to \eqref{eq:escape}.
 \end{proof}
+
+Theorem~\ref{thm:corridor} and Corollaries~\ref{cor:stationary}--\ref{cor:escape} govern system-only additive GKLS controllers $\cK_t$ on $\cH$; extending quantitative corridor bounds to ancilla-assisted joint states (where $\trnorm{\Tr_A\Omega - \rho} = \delta$ permits $O(\sqrt{\delta})$ system--ancilla coherence amplitudes) is left as an open problem (Section~\ref{sec:scope}).
 
 \section{Autonomous Achievability by Poisson Resetting}
 \label{sec:reset}
@@ -488,7 +490,12 @@ satisfying $H_\ell f_{0,r}^\dagger\ket{\mathrm{vac}} = 0$ identically at every f
   w_{\mathrm{far}} := w_\ell = \frac{(1 - \zeta^2)\zeta^{2\ell}}{1 - \zeta^{2\ell + 2}}.
   \label{eq:w-far}
 \end{equation}
-Define the fixed-parity logical code states $\ket{0_L} := f_{0,0}^\dagger\ket{\mathrm{vac}}$ and $\ket{1_L} := f_{0,1}^\dagger\ket{\mathrm{vac}}$ with code-space projector $P_\ell = \ketbra{0_L}{0_L} + \ketbra{1_L}{1_L} = \Pi_{E=0}$ (the exact zero-energy eigenspace projector of $H_\ell$, since all bulk eigenvalues satisfy $\abs{E_k} \ge t_2 - t_1 > 0$) and bulk complement $Q_\ell = \1 - P_\ell$. Let $\rho_\ell$ be any fixed logical density matrix faithful on $P_\ell$ (possibly with arbitrary rail coherence $\bra{0_L}\rho_\ell\ket{1_L}$). At boundary site $x \in \{0, \dots, \ell\}$, consider the even number-conserving inter-rail transfer operator
+Define the fixed-parity logical code states $\ket{0_L} := f_{0,0}^\dagger\ket{\mathrm{vac}}$ and $\ket{1_L} := f_{0,1}^\dagger\ket{\mathrm{vac}}$ with code-space projector $P_\ell = \ketbra{0_L}{0_L} + \ketbra{1_L}{1_L}$ and bulk complement $Q_\ell = \1 - P_\ell$. To verify directly that $P_\ell = \Pi_{E=0}$ (uniqueness of the zero mode on each rail and uniform bulk gap), write the single-rail Hamiltonian in the $(A, B)$ sublattice decomposition as $H_1 = \bigl(\begin{smallmatrix} 0 & B \\ B^\dagger & 0 \end{smallmatrix}\bigr)$, where $B : \mathbb{C}^\ell \to \mathbb{C}^{\ell+1}$ acts by $(Bv)_j = t_1 v_j + t_2 v_{j-1}$ (with $v_{-1} = v_\ell = 0$). Writing $(Sv)_0 = 0$, $(Sv)_j = v_{j-1}$ ($1 \le j \le \ell$) for the upward shift isometry ($\norm{Sv}_2 = \norm{v}_2$), the reverse triangle inequality gives
+\begin{equation}
+  \norm{Bv}_2 = \norm{t_2 Sv + t_1 v}_2 \ge t_2\norm{Sv}_2 - t_1\norm{v}_2 = (t_2 - t_1)\norm{v}_2 \qquad \forall\, v \in \mathbb{C}^\ell.
+  \label{eq:ssh-gap}
+\end{equation}
+Hence every singular value of $B$ obeys $\sigma_k(B) \ge t_2 - t_1 > 0$. Consequently, $\ker(B) = \{0\}$, $\dim\ker(B^\dagger) = (\ell+1) - \ell = 1$ (so $f_{0,r}^\dagger\ket{\mathrm{vac}}$ is the unique zero-energy eigenstate on rail $r$ and $P_\ell = \Pi_{E=0}$), and every nonzero bulk eigenvalue $E_k = \pm\sigma_k(B)$ of $H_\ell$ satisfies $\abs{E_k} \ge t_2 - t_1 > 0$. Moreover, $H_\ell$ obeys exact chiral symmetry $\Sigma_z H_\ell \Sigma_z = -H_\ell$ ($\Sigma_z|_{A} = +1$, $\Sigma_z|_{B} = -1$), pairing every bulk eigenstate $\ket{E_k}$ with $\Sigma_z\ket{E_k}$ at $-E_k$ with identical $A$-sublattice site weights. Let $\rho_\ell$ be any fixed logical density matrix faithful on $P_\ell$ (possibly with arbitrary rail coherence $\bra{0_L}\rho_\ell\ket{1_L}$). At boundary site $x \in \{0, \dots, \ell\}$, consider the even number-conserving inter-rail transfer operator
 \begin{equation}
   S_x := a_{1,x}^\dagger a_{0,x}
   \label{eq:transfer-op}
@@ -547,15 +554,26 @@ where $G_\ell^{(\alpha)}(\omega) \ge 0$ are the bath spectral densities and $H_{
   for width-independent constants $\lambda_{d,+}, \lambda_{c,+} \ge 0$.
 \end{enumerate}
 
-\begin{remark*}[Automatic Lamb-shift satisfaction]
-For the standard Davies Lamb shift $H_{\mathrm{LS},\ell} = \sum_{\alpha,\omega} \lambda_\ell^{(\alpha)}(\omega)(A_\omega^{(\alpha)})^\dagger A_\omega^{(\alpha)}$, note that $(A_\omega^{(+)})^\dagger A_\omega^{(+)} P_\ell = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 \ketbra{0_L}{0_L}$ and $(A_\omega^{(-)})^\dagger A_\omega^{(-)} P_\ell = \norm{\Pi_\omega S_\ell^\dagger \ket{1_L}}^2 \ketbra{1_L}{1_L}$. Therefore:
+\begin{remark*}[Physical regime, Hermitian coupling, zero-temperature baths, and Lamb shifts]
+Four structural remarks clarify hypotheses (1)--(4) above:
 \begin{itemize}
-  \item If the bath is rail-symmetric ($\lambda_\ell^{(+)}(\omega) = \lambda_\ell^{(-)}(\omega)$ for all $\omega$), then $P_\ell H_{\mathrm{LS},\ell} P_\ell \propto P_\ell$ is a scalar multiple of the code projector, so $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically for \emph{every} logical state $\rho_\ell$ ($\lambda_{d,+} = \lambda_{c,+} = 0$).
-  \item Even without rail symmetry, if $\abs{\lambda_\ell^{(\alpha)}(0)} \le \lambda_{d,+}$, $\abs{\lambda_\ell^{(\alpha)}(\omega)} \le \lambda_{c,+}\varepsilon_\ell$ for $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$, and $\abs{\lambda_\ell^{(\alpha)}(\omega)} \le \Lambda_{\max}$ uniformly, then Proposition~\ref{prop:ssh-sum-rules} gives
+  \item \emph{Soft spectral filter interpretation:} The attenuation $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ is a modeling hypothesis representing an engineered band-edge filter (such as cascaded narrowband resonators or spectral-filter stages whose selectivity grows with architecture width $\ell$, with $q = 0$ recovering a width-independent unfiltered bath tail). Hypothesis~(2) is invoked only at zero-mode-to-bulk energies $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$; on any bulk-to-bulk block that happens to share such a Bohr frequency, only the uniform upper bound $G_{\max}$ of Hypothesis~(3) is used.
+  \item \emph{Zero-temperature (downward-only) baths:} By exact chiral symmetry $\Sigma_z H_\ell \Sigma_z = -H_\ell$, positive- and negative-energy bulk eigenstates carry identical $A_\ell$-site weights, so $\sum_{\omega < 0}\norm{\Pi_\omega S_\ell\ket{0_L}}^2 = \frac{1}{2}w_{\mathrm{far}}(1-w_{\mathrm{far}})$. Thus, if $G_\ell^{(\alpha)}(\omega) = 0$ for $\omega > 0$ (zero temperature) while $G_\ell^{(\alpha)}(\omega) \in [g_-\varepsilon_\ell, g_+\varepsilon_\ell]$ for $\omega < 0$, Proposition~\ref{prop:ssh-leakage} holds with $g_-$ replaced by $g_-/2$, leaving $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$ and the threshold $g_{\min}$ completely unchanged.
+  \item \emph{Combined Hermitian coupling $V = S_\ell + S_\ell^\dagger$:} If a single bath couples to the Hermitian operator $V = S_\ell + S_\ell^\dagger$ with secular jumps $V_\omega = A_\omega^{(+)} + A_\omega^{(-)}$ and spectral density $G_\ell(\omega)$, orthogonality of rail-$1$ and rail-$0$ ranges forces $(A_\omega^{(+)})^\dagger A_\omega^{(-)} = 0$ identically. Hence
   \[
-    \opnorm{P_\ell H_{\mathrm{LS},\ell} P_\ell} \le \lambda_{d,+} w_{\mathrm{far}}^2 + \lambda_{c,+}\varepsilon_\ell w_{\mathrm{far}}(1-w_{\mathrm{far}}),
+    V_\omega^\dagger V_\omega = (A_\omega^{(+)})^\dagger A_\omega^{(+)} + (A_\omega^{(-)})^\dagger A_\omega^{(-)},
   \]
-  implying \eqref{eq:ls-bound} via $\trnorm{[P_\ell H_{\mathrm{LS},\ell} P_\ell, \rho_\ell]} \le 2\opnorm{P_\ell H_{\mathrm{LS},\ell} P_\ell}$, while $\opnorm{H_{\mathrm{LS},\ell}} \le 2\abs{\cB_\ell}\Lambda_{\max} = O(\ell^2) \le \exp[o(\ell)]$.
+  so all cross terms vanish identically from both the anticommutator and the Davies Lamb shift. Moreover, $A_\omega^{(+)} P_\ell$ and $A_\omega^{(-)} P_\ell$ have orthogonal domains ($\ket{0_L} \perp \ket{1_L}$) and orthogonal ranges, giving
+  \[
+    \opnorm{V_\omega P_\ell}^2 = \max\bigl\{\opnorm{A_\omega^{(+)} P_\ell}^2,\, \opnorm{A_\omega^{(-)} P_\ell}^2\bigr\} \le \opnorm{A_\omega^{(+)} P_\ell}^2 + \opnorm{A_\omega^{(-)} P_\ell}^2;
+  \]
+  consequently Propositions~\ref{prop:ssh-leakage} and~\ref{prop:no-mode-factor} hold with the exact same bounds and constants.
+  \item \emph{Automatic Lamb-shift satisfaction:} For the standard Davies Lamb shift $H_{\mathrm{LS},\ell} = \sum_{\alpha,\omega} \lambda_\ell^{(\alpha)}(\omega)(A_\omega^{(\alpha)})^\dagger A_\omega^{(\alpha)}$, we have
+  \[
+    (A_\omega^{(+)})^\dagger A_\omega^{(+)} P_\ell = \norm{\Pi_\omega S_\ell \ket{0_L}}^2 \ketbra{0_L}{0_L},
+    \qquad (A_\omega^{(-)})^\dagger A_\omega^{(-)} P_\ell = \norm{\Pi_\omega S_\ell^\dagger \ket{1_L}}^2 \ketbra{1_L}{1_L}.
+  \]
+  If the bath is rail-symmetric ($\lambda_\ell^{(+)}(\omega) = \lambda_\ell^{(-)}(\omega)$), then $P_\ell H_{\mathrm{LS},\ell} P_\ell \propto P_\ell$, so $[H_{\mathrm{LS},\ell}, \rho_\ell] = 0$ identically for \emph{every} logical state $\rho_\ell$ ($\lambda_{d,+} = \lambda_{c,+} = 0$), even when Hilbert-transform dispersive tails are $O(1)$ at bulk frequencies. Without rail symmetry, \eqref{eq:ls-bound} holds whenever $\abs{\lambda_\ell^{(\alpha)}(0)} \le \lambda_{d,+}$ and any residual asymmetric bulk dispersive shift is compensated or filtered to $\abs{\lambda_\ell^{(\alpha)}(\omega)} \le \lambda_{c,+}\varepsilon_\ell$, while uniform $\abs{\lambda_\ell^{(\alpha)}(\omega)} \le \Lambda_{\max}$ gives $\opnorm{H_{\mathrm{LS},\ell}} \le 2\abs{\cB_\ell}\Lambda_{\max} = O(\ell^2) \le \exp[o(\ell)]$.
 \end{itemize}
 \end{remark*}
 
@@ -696,7 +714,7 @@ Corollary~\ref{cor:subexp} is strictly a global norm-budget obstruction: it uses
 \label{cor:regimes}
 \leavevmode
 \begin{itemize}
-  \item \textbf{Exact or steep filter ($\varepsilon_\ell = 0$ or $q > 2m$):} A width-independent positive global reset rate ($\Gamma_\ell = O(1)$, $g = 0$) retains ideal $\exp[-4m\ell + O(1)]$ accuracy.
+  \item \textbf{Exact filter ($\varepsilon_\ell = 0$) or steep filter ($q > 2m$):} A width-independent positive global reset rate ($\Gamma_\ell = O(1)$, $g = 0$) retains ideal $\exp[-4m\ell + O(1)]$ accuracy (note that for $\varepsilon_\ell = 0$, $a_\ell = 0$ so the lower bound of Theorem~\ref{thm:ssh-nec} is vacuous and only the achievability direction applies; without resetting, the logical dissipator $s_\ell \sim e^{-4m\ell}$ alone still drives $O(1)$ long-time logical error).
   \item \textbf{Threshold filter ($q = 2m$):} A width-independent positive global reset rate remains sufficient to achieve the ideal $\exp[-4m\ell + o(\ell)]$ scale; if in addition $\varepsilon_\ell = \exp[-2m\ell + O(1)]$, the multiplicative prefactor is $O(1)$ and is governed by $C_d$, $C_c$, and the reset rate $\kappa$.
   \item \textbf{Soft tail ($0 \le q < 2m$):} The minimum total controller intensity grows exponentially as $\exp[(2m - q)\ell + o(\ell)]$. For a width-independent nonzero tail ($q = 0$), retaining ideal accuracy requires $\Gamma_\ell \ge \exp[2m\ell + o(\ell)] = \zeta^{-2\ell + o(\ell)}$.
 \end{itemize}
@@ -718,7 +736,7 @@ The controller budget $\Gamma = \esssup_t\indnorm{\cK_t}$ is an induced superope
 \section{Formal Verification and Reproducible Numerical Diagnostics}
 \label{sec:numerics}
 
-To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.0}) with continuous integration at\\
+To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.1}) with continuous integration at\\
 \centerline{\url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2}.}
 
 \subsection{Standalone Zero-Mathlib Lean 4.36.0 Formalization}
@@ -759,7 +777,7 @@ The script \texttt{src/python/verify\_zero\_float.py} self-audits its abstract s
   \item Exact symbolic vanishing $\Tr[Q(-i[H,\rho])] = 0$ for a generic 16-parameter $4\times 4$ Hermitian Hamiltonian $H$ at a rank-2 coherent target $\rho$, and $a_{\cL+\cK}(\rho) \ge a_{\cL}(\rho) = 13/25$ across six distinct additive GKLS controllers.
   \item Exact $3 \times 2$ (6D) entangled ancilla verification of Theorem~\ref{thm:ancilla}: $a_{\mathrm{local}} = 57/100$, non-local entangling controller flow $a_{\cK_{SA}} = 2/225$, total flow $521/900 > 57/100$.
   \item Symbolic verification of Lemma~\ref{lem:reset-gkls} on a generic $3\times 3$ matrix $X$, exact rational resolvent solution $q_\kappa = \frac{2(156\kappa^2 + 125\kappa + 175)}{5(144\kappa^3 + 216\kappa^2 + 245\kappa + 111)}$ for a 3-level coherent leaky model ($a = 13/30$), and exact algebraic verification of the global remainder bound \eqref{eq:global-rem} at $\kappa \in \{10, 50, 100, 1000\}$.
-  \item Exact symbolic construction of the $(4\ell+2)\times(4\ell+2)$ dual-rail SSH Hamiltonian $H_\ell$ over $\mathbb{Q}$ for $\zeta \in \{1/2, 2/3, 3/5\}$ and $\ell \in \{1, \dots, 6\}$, confirming $H_\ell\ket{0_L} = H_\ell\ket{1_L} = 0$, Proposition~\ref{prop:ssh-sum-rules}, and exact rail-symmetric Lamb-shift code-space proportionality $P_\ell S_\ell^\dagger Q_\ell S_\ell P_\ell + P_\ell S_\ell Q_\ell S_\ell^\dagger P_\ell = w_{\mathrm{far}}(1 - w_{\mathrm{far}})P_\ell$.
+  \item Exact symbolic construction of the $(4\ell+2)\times(4\ell+2)$ dual-rail SSH Hamiltonian $H_\ell$ over $\mathbb{Q}$ for $\zeta \in \{1/2, 2/3, 3/5\}$ and $\ell \in \{1, \dots, 6\}$, confirming $H_\ell\ket{0_L} = H_\ell\ket{1_L} = 0$, exact chiral symmetry $\Sigma_z H_\ell \Sigma_z = -H_\ell$, positive-definiteness of the bulk-gap matrix $B^\dagger B - (t_2 - t_1)^2 \1_\ell$ via exact rational Cholesky pivots, Proposition~\ref{prop:ssh-sum-rules}, and exact rail-symmetric Lamb-shift code-space proportionality $P_\ell S_\ell^\dagger Q_\ell S_\ell P_\ell + P_\ell S_\ell Q_\ell S_\ell^\dagger P_\ell = w_{\mathrm{far}}(1 - w_{\mathrm{far}})P_\ell$.
 \end{itemize}
 
 In addition, the diagnostic script \texttt{diagnostic\_numerics.py} (in \texttt{src/python/}) runs deterministic floating-point checks using NumPy's PCG64 generator seeded at \texttt{20261205}, archiving outputs in \texttt{data/diagnostic\_numerics.json} (tested with \texttt{pytest -W error}):
@@ -790,7 +808,7 @@ The boundary geometry must be attributed first. Carlen and Maas \cite{CarlenMaas
 
 The quantum-control literature characterizes invariant and attractive subspaces and constructs stabilizing Lindbladians for prescribed target states \cite{TicozziViola2009,TicozziSchirmerWang2010,TicozziViola2012,JohnsonTicozziViola2016,Karuvade2018}, alongside dissipative Zeno stabilization \cite{Popkov2018} and decoherence-free subspaces \cite{Lidar1998}. Those works ask when engineered dynamics stabilize a target. Here we fix an adverse leaky generator $\cL$ and turn the one-sided boundary geometry into an additive and ancilla-assisted no-cancellation obstruction, a time-dependent dynamic corridor bound without stationarity assumptions, and an order-optimal minimax law.
 
-In autonomous quantum error correction, Shtanko et al.~\cite{Shtanko2025} derive logical error bounds in terms of noise and recovery rates; their global decoder has the algebraic replacement structure $\kappa(\cR - \id)$ already underlying our reset witness, and stochastic resetting provides the standard renewal formula \cite{Evans2020,Perfetto2021}. We do not claim the reset generator or renewal formula as new; we use them solely as an explicit achievability witness matching our universal dynamic lower bound. Our companion records \cite{Eriksson2026Maintenance,Eriksson2026SupportLeakage} analyze endpoint maintenance costs and rapid-replacement singularities for dual-rail SSH codes; here the entire SSH derivation is self-contained and yields the matching autonomous controller-growth threshold $g_{\min} = \max\{0, 2m - q\}$.
+In autonomous quantum error correction, Shtanko et al.~\cite{Shtanko2025} derive logical error bounds in terms of noise and recovery rates; their global decoder has the algebraic replacement structure $\kappa(\cR - \id)$ already underlying our reset witness, and stochastic resetting provides the standard renewal formula \cite{Evans2020,Perfetto2021}. We do not claim the reset generator or renewal formula as new; we use them solely as an explicit achievability witness matching our universal dynamic lower bound. Our companion records \cite{Eriksson2026Maintenance,Eriksson2026SupportLeakage} analyze discrete-cycle endpoint maintenance, thermodynamic restoration horizons, and rapid-replacement singularities for dual-rail SSH codes. The present paper is mathematically self-contained and contributes the continuous-time additive GKLS framework: additive and ancilla-assisted no-cancellation (Theorems~\ref{thm:no-cancellation} and \ref{thm:ancilla}), the non-stationary dynamic corridor and escape-time bounds (Theorem~\ref{thm:corridor}, Corollary~\ref{cor:escape}), the global $O(\kappa^{-2})$ Poisson-reset remainder and $\Theta(\Gamma^{-1})$ minimax law (Theorems~\ref{thm:stationary-reset}--\ref{thm:minimax}), and the continuous-time autonomous controller-growth threshold $g_{\min} = \max\{0, 2m - q\}$ (Theorems~\ref{thm:ssh-nec}--\ref{thm:ssh-suff}).
 
 \section{Scope, Falsification, and Open Extensions}
 \label{sec:scope}
@@ -806,10 +824,11 @@ In autonomous quantum error correction, Shtanko et al.~\cite{Shtanko2025} derive
 
 \paragraph{Not proved here.}
 (i)~Impossibility for non-Markovian, reservoir-dressing, or measurement-conditioned controllers;
-(ii)~constant-optimality of Poisson resetting (Remark~\ref{rem:gap});
-(iii)~a universal conversion from controller rate $\Gamma$ to thermodynamic work or entropy production (Section~\ref{sec:boundary});
-(iv)~quasi-local achievability matching $g_{\min}$ above or at the threshold, or code-space recovery of unknown logical states;
-(v)~uniform weak-coupling convergence from a microscopic system--bath Hamiltonian to the secular Davies family $\cL_\ell$ as bulk level spacings shrink like $O(1/\ell)$.
+(ii)~quantitative dynamic corridor or SSH lower bounds for ancilla-assisted joint controllers $\cK_{SA}(t)$ at $\delta > 0$ (Theorem~\ref{thm:ancilla} rules out exact $\delta = 0$ stabilization, whereas Theorems~\ref{thm:corridor}, \ref{thm:exponent-ceiling}, and~\ref{thm:ssh-nec} apply to system-only controllers $\cK_t$ on $\cH$);
+(iii)~constant-optimality of Poisson resetting (Remark~\ref{rem:gap});
+(iv)~a universal conversion from controller rate $\Gamma$ to thermodynamic work or entropy production (Section~\ref{sec:boundary});
+(v)~quasi-local achievability matching $g_{\min}$ above or at the threshold, or code-space recovery of unknown logical states;
+(vi)~uniform weak-coupling convergence from a microscopic system--bath Hamiltonian to the secular Davies family $\cL_\ell$ as bulk level spacings shrink like $O(1/\ell)$.
 
 \paragraph{Falsification criteria.}
 The general obstruction is falsified by any finite-dimensional density matrix $\rho$ and GKLS generators $\cL, \cK$ with $a_{\cL}(\rho) > 0$ yet $\Tr[Q(\cL+\cK)(\rho)] \le 0$ (ruled out by Lemma~\ref{lem:tangent-cone} and mechanized in Lean~4). The SSH horizon is falsified if the microscopic crossing norm acquires an unaccounted exponential volume factor, or if an admissible additive GKLS family achieves \eqref{eq:ideal-scale} with growth exponent $g < \max\{0, 2m - q\}$.
