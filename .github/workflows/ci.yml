@@ -26,7 +26,8 @@ jobs:
           LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_out.txt
           cat audit_out.txt
           ! grep -i "sorryAx" audit_out.txt
-          ! grep -i "native_decide" GKLSLeakyManifoldV2.lean
+          ! grep -i "ofReduceBool" audit_out.txt
+          ! grep -i "trustCompiler" audit_out.txt
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
