@@ -2,7 +2,7 @@
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **Canonical AIRR Record:** <https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/> (`v2`, 5 December 2026)  
-**Repository & Release Tag:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.3`)
+**Repository & Release Tag:** <https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2> (`v1.0.4`)
 
 ## Overview
 

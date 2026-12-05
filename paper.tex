@@ -67,18 +67,18 @@
 \begin{center}
 \footnotesize
 \textbf{Canonical AIRR Record:} \url{https://airr.science/papers/ARR-2026-4GJP1XS78A95XS6H/}\\
-\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.3})
+\textbf{Verification Repository:} \url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2} (tag \texttt{v1.0.4})
 \end{center}
 \vspace{0.4em}
 
 \begin{abstract}
-The tangent cone of finite-dimensional quantum state space at a rank-deficient density matrix is characterized by a positive exterior block, and recent work identifies its directions with Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) velocities. We derive a quantitative stabilization consequence of this boundary geometry. Let $\rho$ be a finite-dimensional target density matrix with support projector $P$, set $Q = \1 - P$, and let an uncontrolled GKLS generator $\cL$ have outward support-leakage rate $a = \Tr[Q\cL(\rho)] > 0$. Every additive GKLS controller $\cK$, including an arbitrary bounded measurable time-dependent controller, has its own nonnegative outward rate at $\rho$ and therefore cannot cancel $a$: no finite-rate additive Markovian controller can hold an absolutely continuous trajectory at $\rho$ on any nonzero time interval. The obstruction persists for arbitrary finite-dimensional autonomous ancillas governed jointly by additive Markovian dynamics, provided the adverse system noise remains additive and local as $\cL \otimes \id_A$. Under induced Hermitian trace-norm bounds $\indnorm{\cL} \le M$ and $\esssup_{t\ge 0}\indnorm{\cK_t} \le \Gamma$, we prove the dynamic corridor inequality $\limsup_{t\to\infty}\trnorm{\sigma_t - \rho} \ge 2a/(M + \Gamma)$ without assuming convergence to a stationary state, together with an explicit finite escape-time bound; for arbitrary finite-dimensional ancillas with joint budget $\esssup_{t\ge 0}\indnorm{\cK_{SA}(t)} \le \Gamma$, block pinching yields the unconditional ancilla-assisted corridor bound $\limsup_{t\to\infty}\trnorm{\Tr_A(\Omega_t) - \rho} \ge 2a^2/(M + \frac{3}{2}\Gamma)^2$. An autonomous Poisson-reset generator $\kappa\cR_\rho$ supplies a matching inverse-rate upper bound: its unique stationary state $\sigma_\kappa$ is the exponential resolvent average of the uncontrolled orbit, its entire trajectory from $\rho$ remains within $\trnorm{\cL(\rho)}/\kappa$ of the target, and its stationary exterior population satisfies the explicit global non-asymptotic bound $\abs{\Tr[Q\sigma_\kappa] - a/\kappa} \le \trnorm{\cL^2(\rho)}/(2\kappa^2)$ for all $\kappa > 0$. Thus, for fixed $\cL$ as $\Gamma \to \infty$, the system-only minimax additive Markovian accuracy obeys $E(\Gamma) = \Theta(\Gamma^{-1})$; no constant-optimality claim is made. For a self-contained one-particle dual-rail Su--Schrieffer--Heeger (SSH) family under a secular Davies generator with explicit Lamb shift and soft spectral filter $\varepsilon_\ell = \exp[-q\ell + o(\ell)] > 0$ ($q \ge 0$), we prove that $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$, the retained logical transition rate satisfies $s_\ell = \exp[-4m\ell + O(1)]$, and $\trnorm{\cL_\ell(\rho_\ell)}$ incurs no exponential mode-counting factor. For any target accuracy exponent $\beta > 0$, we derive universal lower and reset upper bounds on the controller-growth exponent $g$, which coincide for system-only additive GKLS controllers across all $q \ge 0$ at the logical-dissipator benchmark $\beta = 4m$ with exact threshold $g_{\min} = \max\{0, 2m - q\}$: below $q = 2m$, retaining ideal logical-scale trace accuracy forces total system-only additive correction intensity to grow exponentially with membrane width (whereas for ancilla-assisted joint controllers, Theorem~3.5 yields the quadratically weaker necessity $g_{\mathrm{anc}} \ge \max\{0, \beta/2 - (2m + q)\}$, which is vacuous at $\beta = 4m$). All finite-dimensional algebraic cores---specifically Lemma~2.1, the non-stationarity and outward-flow cores of Theorems~2.2 and~2.5 and Corollary~2.4, the Kraus reset identity of Lemma~4.1, and the rational corridor, ancilla-pinching, two-state, and SSH threshold inequalities---are machine-checked in standalone zero-Mathlib Lean~4.36.0 (15 audited theorems, zero \texttt{sorry}, zero custom axioms), while continuous-time Carath\'eodory integration and asymptotic logarithms are proved analytically; the proofs are accompanied by an AST-audited zero-float SymPy verifier and seeded numerical diagnostics.
+The tangent cone of finite-dimensional quantum state space at a rank-deficient density matrix is characterized by a positive exterior block, and recent work identifies its directions with Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) velocities. We derive a quantitative stabilization consequence of this boundary geometry. Let $\rho$ be a finite-dimensional target density matrix with support projector $P$, set $Q = \1 - P$, and let an uncontrolled GKLS generator $\cL$ have outward support-leakage rate $a = \Tr[Q\cL(\rho)] > 0$. Every additive GKLS controller $\cK$, including an arbitrary bounded measurable time-dependent controller, has its own nonnegative outward rate at $\rho$ and therefore cannot cancel $a$: no finite-rate additive Markovian controller can hold an absolutely continuous trajectory at $\rho$ on any nonzero time interval. The obstruction persists for arbitrary finite-dimensional autonomous ancillas governed jointly by additive Markovian dynamics, provided the adverse system noise remains additive and local as $\cL \otimes \id_A$. Under induced Hermitian trace-norm bounds $\indnorm{\cL} \le M$ and $\esssup_{t\ge 0}\indnorm{\cK_t} \le \Gamma$, we prove the dynamic Ces\`aro time-average and asymptotic corridor inequality $\limsup_{t\to\infty}\trnorm{\sigma_t - \rho} \ge \liminf_{T\to\infty}\frac{1}{T}\int_0^T \trnorm{\sigma_t - \rho}\,dt \ge 2a/(M + \Gamma)$ without assuming convergence to a stationary state, together with an explicit finite escape-time bound; for arbitrary finite-dimensional ancillas with joint budget $\esssup_{t\ge 0}\indnorm{\cK_{SA}(t)} \le \Gamma$, block pinching and Jensen's inequality yield the unconditional ancilla-assisted corridor bound $\limsup_{t\to\infty}\trnorm{\Tr_A(\Omega_t) - \rho} \ge \liminf_{T\to\infty}\frac{1}{T}\int_0^T \trnorm{\Tr_A(\Omega_t) - \rho}\,dt \ge 2a^2/(M + \frac{3}{2}\Gamma)^2$. An autonomous Poisson-reset generator $\kappa\cR_\rho$ supplies a matching inverse-rate upper bound: its unique stationary state $\sigma_\kappa$ is the exponential resolvent average of the uncontrolled orbit, its entire trajectory from $\rho$ remains within $\trnorm{\cL(\rho)}/\kappa$ of the target, and its stationary exterior population satisfies the explicit global non-asymptotic bound $\abs{\Tr[Q\sigma_\kappa] - a/\kappa} \le \trnorm{\cL^2(\rho)}/(2\kappa^2)$ for all $\kappa > 0$. Thus, for fixed $\cL$ as $\Gamma \to \infty$, the system-only minimax additive Markovian accuracy obeys $E(\Gamma) = \Theta(\Gamma^{-1})$; no constant-optimality claim is made. For a self-contained one-particle dual-rail Su--Schrieffer--Heeger (SSH) family under a secular Davies generator with explicit Lamb shift and soft spectral filter $\varepsilon_\ell = \exp[-q\ell + o(\ell)] > 0$ ($q \ge 0$), we prove that $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$, the retained logical transition rate satisfies $s_\ell = \exp[-4m\ell + O(1)]$, and $\trnorm{\cL_\ell(\rho_\ell)}$ incurs no exponential mode-counting factor. For any target accuracy exponent $\beta > 0$, we derive universal lower and reset upper bounds on the controller-growth exponent $g$, which coincide for system-only additive GKLS controllers across all $q \ge 0$ at the logical-dissipator benchmark $\beta = 4m$ with exact threshold $g_{\min} = \max\{0, 2m - q\}$: below $q = 2m$, retaining ideal logical-scale trace accuracy forces total system-only additive correction intensity to grow exponentially with membrane width (whereas for ancilla-assisted joint controllers, Theorem~3.5 yields the quadratically weaker necessity $g_{\mathrm{anc}} \ge \max\{0, \beta/2 - (2m + q)\}$, which is vacuous at $\beta = 4m$). All finite-dimensional algebraic cores---specifically Lemma~2.1, the non-stationarity and outward-flow cores of Theorems~2.2 and~2.5 and Corollary~2.4, the Kraus reset identity of Lemma~4.1, and the rational corridor, ancilla-pinching, two-state, and SSH threshold inequalities---are machine-checked in standalone zero-Mathlib Lean~4.36.0 (15 audited theorems, zero \texttt{sorry}, zero custom axioms), while continuous-time Carath\'eodory integration and asymptotic logarithms are proved analytically; the proofs are accompanied by an AST-audited zero-float SymPy verifier and seeded numerical diagnostics.
 \end{abstract}
 
 \section{Problem and Contribution}
 \label{sec:intro}
 
-Engineered dissipation can prepare and stabilize pure and mixed quantum states \cite{TicozziViola2009,TicozziSchirmerWang2010,TicozziViola2012,JohnsonTicozziViola2016,Karuvade2018}, and autonomous quantum error correction can suppress logical noise using always-on recovery \cite{Shtanko2025,Lidar1998}. Those constructive results naturally raise a converse structural question. Suppose an uncontrolled Markovian generator $\cL$ already pushes a rank-deficient target density matrix $\rho$ out of its support at first order. Can another finite-rate additive Markovian generator $\cK_t$ cancel that outward velocity exactly?
+Engineered dissipation can prepare and stabilize pure and mixed quantum states \cite{TicozziViola2008,TicozziViola2009,TicozziSchirmerWang2010,TicozziViola2012,JohnsonTicozziViola2016,Karuvade2018}, and autonomous quantum error correction can suppress logical noise using always-on recovery \cite{Shtanko2025,Lidar1998}. Those constructive results naturally raise a converse structural question. Suppose an uncontrolled Markovian generator $\cL$ already pushes a rank-deficient target density matrix $\rho$ out of its support at first order. Can another finite-rate additive Markovian generator $\cK_t$ cancel that outward velocity exactly?
 
 The answer is no for unconditional additive GKLS control \cite{Gorini1976,Lindblad1976}. The underlying boundary geometry is already established: the positive exterior-block condition for the tangent cone of quantum state space appears in non-commutative optimal transport \cite{CarlenMaas2020}, and Cai, Govindarajan, and Junge \cite{Cai2025} prove that the entire tangent cone at any state consists precisely of Lindbladian velocities. Our starting sign (Lemma~\ref{lem:tangent-cone}) is an explicit jump-operator specialization of that known geometry. Likewise, the Poisson-reset renewal representation used for our achievability witness is standard in classical and quantum stochastic resetting \cite{Evans2020,Perfetto2021} and shares the algebraic replacement structure of global autonomous decoders \cite{Shtanko2025}.
 
@@ -169,11 +169,11 @@ Let $P \neq 0$ project onto a code subspace and set $\rho_P := P / \Tr(P)$. If a
 The maximally mixed code state $\rho_P$ is faithful on $P$. Lemma~\ref{lem:tangent-cone} yields $a_{\cL}(\rho_P) > 0$, whereas invariance of the code space would require $\Tr[(\1 - P)(\cL + \cK)(\sigma)] = 0$ for every code state $\sigma$, including $\rho_P$, contradicting Theorem~\ref{thm:no-cancellation}.
 \end{proof}
 
-Corollary~\ref{cor:code-invariance} does not rule out autonomous quantum error correction \cite{Shtanko2025}: engineered dissipation can continuously pump population back after an error occurs. Rather, it shows that finite-rate additive recovery never converts a leaky code into an exact decoherence-free subspace \cite{Lidar1998}.
+Corollary~\ref{cor:code-invariance} complements the classical Markovian subspace-invariance criteria of Ticozzi and Viola \cite{TicozziViola2008,TicozziViola2009}: whereas those theorems characterize when a single designed Lindbladian leaves a code subspace invariant ($(\1 - P)L_j P = 0$ for all jumps, plus matching Hamiltonian block cancellation), Corollary~\ref{cor:code-invariance} shows that once an adverse generator violates $(\1 - P)L_j P = 0$, no additive GKLS controller can restore invariance. This does not rule out autonomous quantum error correction \cite{Shtanko2025}: engineered dissipation can continuously pump population back after an error occurs, but finite-rate additive recovery never converts a leaky code into an exact decoherence-free subspace \cite{Lidar1998}.
 
 \begin{theorem}[Ancilla-assisted exact no-cancellation]
 \label{thm:ancilla}
-Let $\cH_A$ be an arbitrary finite-dimensional ancilla Hilbert space ($\dim\cH_A = m < \infty$). Suppose the adverse system noise acts locally as $\cL \otimes \id_A$, while an arbitrary joint GKLS generator $\cK_{SA}(t)$ is added on $\cH \otimes \cH_A$. If a joint density matrix $\Omega \ge 0$ ($\Tr\Omega = 1$) has system marginal $\Tr_A(\Omega) = \rho$, then
+Let $\cH_A$ be an arbitrary finite-dimensional ancilla Hilbert space ($\dim\cH_A = d_A < \infty$). Suppose the adverse system noise acts locally as $\cL \otimes \id_A$, while an arbitrary joint GKLS generator $\cK_{SA}(t)$ is added on $\cH \otimes \cH_A$. If a joint density matrix $\Omega \ge 0$ ($\Tr\Omega = 1$) has system marginal $\Tr_A(\Omega) = \rho$, then
 \begin{equation}
   \Tr\Bigl[(Q \otimes \1_A)\bigl((\cL \otimes \id_A) + \cK_{SA}(t)\bigr)(\Omega)\Bigr] \ge a_{\cL}(\rho) = a > 0.
   \label{eq:ancilla-flow}
@@ -196,7 +196,7 @@ Theorem~\ref{thm:ancilla} permits arbitrary coherent system--ancilla interaction
 \section{A Dynamic Accuracy Lower Bound}
 \label{sec:corridor}
 
-Let $\cT_t = \exp(t\cL)$ denote the uncontrolled semigroup and set $M := \indnorm{\cL}$. An \emph{admissible rate-$\Gamma$ additive Markovian controller} ($\Gamma \ge 0$) is a measurable family $t \mapsto \cK_t$ of GKLS generators on $[0, \infty)$ satisfying
+Let $\cT_t = \exp(t\cL)$ denote the uncontrolled semigroup and fix any finite upper bound $M \ge \indnorm{\cL}$ (in particular $M = \indnorm{\cL}$). An \emph{admissible rate-$\Gamma$ additive Markovian controller} ($\Gamma \ge 0$) is a measurable family $t \mapsto \cK_t$ of GKLS generators on $[0, \infty)$ satisfying
 \begin{equation}
   \esssup_{t \ge 0} \indnorm{\cK_t} \le \Gamma.
   \label{eq:budget}
@@ -221,11 +221,18 @@ For every Hermitian trace-zero operator $X$ ($\Tr X = 0$) and every orthogonal p
 Decompose $X = X_+ - X_-$ into orthogonal positive and negative parts ($X_\pm \ge 0$). Since $\Tr X = 0$, we have $\Tr X_+ = \Tr X_- = \tfrac{1}{2}\trnorm{X}$. Because $0 \le Q \le \1$, both $\Tr(QX_+)$ and $\Tr(QX_-)$ lie in $[0, \tfrac{1}{2}\trnorm{X}]$, so their difference has magnitude at most $\tfrac{1}{2}\trnorm{X}$.
 \end{proof}
 
-\begin{theorem}[Universal dynamic corridor obstruction]
+\begin{theorem}[Universal dynamic and time-averaged corridor obstruction]
 \label{thm:corridor}
-Let $a = a_{\cL}(\rho) > 0$. Every admissible rate-$\Gamma$ controlled density-matrix trajectory $\sigma_t$ satisfies
+Let $a = a_{\cL}(\rho) > 0$. Every admissible rate-$\Gamma$ controlled density-matrix trajectory $\sigma_t$ satisfies, for every $T > 0$,
 \begin{equation}
-  \limsup_{t \to \infty} \trnorm{\sigma_t - \rho} \ge \frac{2a}{M + \Gamma}.
+  \frac{1}{T}\int_0^T \trnorm{\sigma_t - \rho}\,dt \ge \frac{2a}{M + \Gamma} - \frac{2}{(M + \Gamma)T},
+  \label{eq:cesaro-corridor}
+\end{equation}
+and consequently
+\begin{equation}
+  \limsup_{t \to \infty} \trnorm{\sigma_t - \rho}
+  \ge \liminf_{T \to \infty}\frac{1}{T}\int_0^T \trnorm{\sigma_t - \rho}\,dt
+  \ge \frac{2a}{M + \Gamma}.
   \label{eq:corridor}
 \end{equation}
 More locally, if $\trnorm{\sigma_t - \rho} \le \delta$ throughout an interval $I \subset [0, \infty)$, then for almost every $t \in I$,
@@ -240,11 +247,15 @@ Put $d_t := \trnorm{\sigma_t - \rho}$ and $q_t := \Tr[Q\sigma_t]$. Since $\sigma
 \[
   \dot{q}_t = \Tr\bigl[Q(\cL + \cK_t)(\rho)\bigr] + \Tr\bigl[Q(\cL + \cK_t)(\sigma_t - \rho)\bigr].
 \]
-The first term is at least $a$ by Theorem~\ref{thm:no-cancellation}. The operator $(\cL + \cK_t)(\sigma_t - \rho)$ is Hermitian and trace-zero because $\cL$ and $\cK_t$ are Hermiticity-preserving and trace-annihilating. Applying Lemma~\ref{lem:trace-zero} and the induced-norm bounds $\indnorm{\cL} = M$ and $\indnorm{\cK_t} \le \Gamma$ (a.e.) gives
+The first term is at least $a$ by Theorem~\ref{thm:no-cancellation}. The operator $(\cL + \cK_t)(\sigma_t - \rho)$ is Hermitian and trace-zero because $\cL$ and $\cK_t$ are Hermiticity-preserving and trace-annihilating. Applying Lemma~\ref{lem:trace-zero} and the induced-norm bounds $\indnorm{\cL} \le M$ and $\indnorm{\cK_t} \le \Gamma$ (a.e.) gives
 \[
-  \dot{q}_t \ge a - \tfrac{1}{2}\trnorm{(\cL + \cK_t)(\sigma_t - \rho)} \ge a - \frac{M + \Gamma}{2}\,d_t,
+  \dot{q}_t \ge a - \tfrac{1}{2}\trnorm{(\cL + \cK_t)(\sigma_t - \rho)} \ge a - \frac{M + \Gamma}{2}\,d_t \qquad \text{for a.e. } t \ge 0,
 \]
-which yields \eqref{eq:local-drift}. Now suppose for contradiction that $\limsup_{t\to\infty} d_t < 2a/(M + \Gamma)$. Choose $\delta$ strictly between $\limsup_{t\to\infty} d_t$ and $2a/(M + \Gamma)$, so $c := a - \tfrac{1}{2}(M + \Gamma)\delta > 0$. There exists $T_0 \ge 0$ such that $d_t \le \delta$ for all $t \ge T_0$. Integrating \eqref{eq:local-drift} over $[T_0, T_0 + T]$ yields $q_{T_0 + T} - q_{T_0} \ge c T$, which forces $T \le 1/c$ since $0 \le q_t \le 1$, contradicting $T \to \infty$.
+which immediately implies \eqref{eq:local-drift}. Integrating over $[0, T]$ for any $T > 0$ and using $q_T - q_0 \le 1$ gives
+\[
+  1 \ge q_T - q_0 \ge a T - \frac{M + \Gamma}{2}\int_0^T d_t\,dt,
+\]
+and dividing by $\frac{1}{2}(M + \Gamma)T > 0$ proves \eqref{eq:cesaro-corridor}. Taking $\liminf_{T\to\infty}$ yields the Ces\`aro lower bound in \eqref{eq:corridor}, and $\limsup_{t\to\infty} d_t \ge \liminf_{T\to\infty}\frac{1}{T}\int_0^T d_t\,dt$ is standard. (Note that transient re-entries with $d_t < 2a/(M+\Gamma)$ are not excluded—\eqref{eq:corridor} bounds the Ces\`aro time average and $\limsup$, not $\liminf_{t\to\infty} d_t$—but any time spent inside the corridor must be offset in the time average.)
 \end{proof}
 
 \begin{corollary}[Stationary-state error]
@@ -272,11 +283,13 @@ Assume $\sigma_0 = \rho$ and choose $0 \le \delta < 2a/(M + \Gamma)$. Define the
 For every $t < t_{\mathrm{exit}}$, $\trnorm{\sigma_s - \rho} \le \delta$ on $[0, t]$, so integrating \eqref{eq:local-drift} from $q_0 = \Tr(Q\rho) = 0$ gives $q_t \ge ct$ with $c = a - \tfrac{1}{2}(M + \Gamma)\delta > 0$. On the other hand, since $\sigma_t - \rho$ is Hermitian and trace-zero, Lemma~\ref{lem:trace-zero} gives $q_t = \Tr[Q(\sigma_t - \rho)] \le \tfrac{1}{2}\trnorm{\sigma_t - \rho} \le \delta/2$. Hence $ct \le \delta/2$ for all $t < t_{\mathrm{exit}}$, which yields \eqref{eq:escape}.
 \end{proof}
 
-\begin{theorem}[Unconditional ancilla-assisted dynamic corridor bound]
+\begin{theorem}[Unconditional ancilla-assisted dynamic and time-averaged corridor bound]
 \label{thm:ancilla-corridor}
-Let $\cH_A$ be any finite-dimensional ancilla Hilbert space ($\dim\cH_A = m < \infty$), let $\cL$ have $\indnorm{\cL} = M$ and $a = a_{\cL}(\rho) > 0$, and let $t \mapsto \cK_{SA}(t)$ be any measurable family of joint GKLS generators on $\cH \otimes \cH_A$ with $\esssup_{t \ge 0}\indnorm{\cK_{SA}(t)} \le \Gamma$. Then every absolutely continuous joint density-matrix trajectory $\Omega_t$ solving $\dot{\Omega}_t = (\cL \otimes \id_A + \cK_{SA}(t))(\Omega_t)$ a.e. has system marginal $\sigma_t := \Tr_A(\Omega_t)$ satisfying
+Let $\cH_A$ be any finite-dimensional ancilla Hilbert space ($\dim\cH_A = d_A < \infty$), let $\cL$ have $\indnorm{\cL} \le M$ and $a = a_{\cL}(\rho) > 0$, and let $t \mapsto \cK_{SA}(t)$ be any measurable family of joint GKLS generators on $\cH \otimes \cH_A$ with $\esssup_{t \ge 0}\indnorm{\cK_{SA}(t)} \le \Gamma$. Then every absolutely continuous joint density-matrix trajectory $\Omega_t$ solving $\dot{\Omega}_t = (\cL \otimes \id_A + \cK_{SA}(t))(\Omega_t)$ a.e. has system marginal $\sigma_t := \Tr_A(\Omega_t)$ satisfying
 \begin{equation}
-  \limsup_{t \to \infty} \trnorm{\sigma_t - \rho} \ge \frac{2a^2}{\bigl(M + \tfrac{3}{2}\Gamma\bigr)^2}.
+  \limsup_{t \to \infty} \trnorm{\sigma_t - \rho}
+  \ge \liminf_{T \to \infty}\frac{1}{T}\int_0^T \trnorm{\sigma_t - \rho}\,dt
+  \ge \frac{2a^2}{\bigl(M + \tfrac{3}{2}\Gamma\bigr)^2}.
   \label{eq:ancilla-corridor}
 \end{equation}
 More locally, whenever $\trnorm{\sigma_t - \rho} \le \delta \le 2$ on an interval $I$, the exterior population $q_t := \Tr[Q\sigma_t] = \Tr[(Q\otimes\1_A)\Omega_t]$ obeys
@@ -287,7 +300,7 @@ More locally, whenever $\trnorm{\sigma_t - \rho} \le \delta \le 2$ on an interva
 \end{theorem}
 
 \begin{proof}
-Set $P_{SA} := P \otimes \1_A$, $Q_{SA} := Q \otimes \1_A$, and define the subnormalized interior block $\Omega_t^{\mathrm{in}} := P_{SA}\Omega_t P_{SA} \ge 0$. Since $Q_{SA}\Omega_t^{\mathrm{in}} = \Omega_t^{\mathrm{in}} Q_{SA} = 0$, Lemma~\ref{lem:tangent-cone} (for general positive semidefinite operators) gives $\Tr[Q_{SA}\cK_{SA}(t)(\Omega_t^{\mathrm{in}})] \ge 0$ for all $t \ge 0$. Decompose
+Set $P_{SA} := P \otimes \1_A$, $Q_{SA} := Q \otimes \1_A$, $d_t := \trnorm{\sigma_t - \rho} \in [0, 2]$, and define the subnormalized interior block $\Omega_t^{\mathrm{in}} := P_{SA}\Omega_t P_{SA} \ge 0$. Since $Q_{SA}\Omega_t^{\mathrm{in}} = \Omega_t^{\mathrm{in}} Q_{SA} = 0$, Lemma~\ref{lem:tangent-cone} (for general positive semidefinite operators) gives $\Tr[Q_{SA}\cK_{SA}(t)(\Omega_t^{\mathrm{in}})] \ge 0$ for all $t \ge 0$. Decompose
 \[
   \Omega_t - \Omega_t^{\mathrm{in}} = Q_{SA}\Omega_t Q_{SA} + P_{SA}\Omega_t Q_{SA} + Q_{SA}\Omega_t P_{SA}.
 \]
@@ -298,7 +311,7 @@ Here $\trnorm{Q_{SA}\Omega_t Q_{SA}} = \Tr(Q_{SA}\Omega_t) = q_t$, while writing
   = \sqrt{\Tr(P_{SA}\Omega_t)\,\Tr(Q_{SA}\Omega_t)}
   = \sqrt{(1 - q_t)q_t} \le \sqrt{q_t},
 \]
-and identically for its adjoint $Q_{SA}\Omega_t P_{SA}$. Since $q_t = \Tr[Q(\sigma_t - \rho)] \le \frac{1}{2}\trnorm{\sigma_t - \rho} \le \delta/2$, we obtain $\trnorm{\Omega_t - \Omega_t^{\mathrm{in}}} \le q_t + 2\sqrt{q_t} \le \delta/2 + \sqrt{2\delta}$.
+and identically for its adjoint $Q_{SA}\Omega_t P_{SA}$. Since $q_t = \Tr[Q(\sigma_t - \rho)] \le d_t/2$, we obtain $\trnorm{\Omega_t - \Omega_t^{\mathrm{in}}} \le q_t + 2\sqrt{q_t} \le d_t/2 + \sqrt{2 d_t}$.
 
 Now differentiate $q_t = \Tr[Q_{SA}\Omega_t]$ a.e.:
 \[
@@ -307,17 +320,21 @@ Now differentiate $q_t = \Tr[Q_{SA}\Omega_t]$ a.e.:
   + \Tr\bigl[Q_{SA}\cK_{SA}(t)(\Omega_t^{\mathrm{in}})\bigr]
   + \Tr\bigl[Q_{SA}\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})\bigr].
 \]
-The first term equals $a + \Tr[Q\cL(\sigma_t - \rho)] \ge a - \frac{M}{2}\delta$ by Lemma~\ref{lem:trace-zero}; the second term is nonnegative; in the third term, $\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})$ is Hermitian and trace-zero (because every GKLS generator is Hermiticity-preserving and trace-annihilating on all operators), so Lemma~\ref{lem:trace-zero} and $\indnorm{\cK_{SA}(t)} \le \Gamma$ a.e. yield
+The first term equals $a + \Tr[Q\cL(\sigma_t - \rho)] \ge a - \frac{M}{2}d_t$ by Lemma~\ref{lem:trace-zero}; the second term is nonnegative; in the third term, $\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})$ is Hermitian and trace-zero (because every GKLS generator is Hermiticity-preserving and trace-annihilating on all operators), so Lemma~\ref{lem:trace-zero} and $\indnorm{\cK_{SA}(t)} \le \Gamma$ a.e. yield
 \[
-  \abs{\Tr\bigl[Q_{SA}\cK_{SA}(t)(\Omega_t - \Omega_t^{\mathrm{in}})\bigr]}
-  \le \frac{\Gamma}{2}\trnorm{\Omega_t - \Omega_t^{\mathrm{in}}}
-  \le \frac{\Gamma}{2}\left(\frac{\delta}{2} + \sqrt{2\delta}\right),
+  \dot{q}_t \ge a - \frac{2M + \Gamma}{4}\,d_t - \frac{\Gamma}{\sqrt{2}}\,\sqrt{d_t} \qquad \text{for a.e. } t \ge 0,
 \]
-proving \eqref{eq:ancilla-drift}. Finally, since $a = \Tr[Q\cL(\rho)] \le \frac{1}{2}\trnorm{\cL(\rho)} \le M/2$, the right-hand side of \eqref{eq:ancilla-corridor} is at most $\frac{1}{2} < 2$. If $\limsup_{t\to\infty}\trnorm{\sigma_t - \rho} < 2a^2/(M + \frac{3}{2}\Gamma)^2$, pick $\delta \in (0, 2)$ strictly between them. Because $\delta \le 2$ implies $\delta \le \sqrt{2\delta}$, \eqref{eq:ancilla-drift} gives
+which implies \eqref{eq:ancilla-drift}. Because $0 \le d_t \le 2$ implies $d_t \le \sqrt{2 d_t}$ for all $t \ge 0$, this strengthens to
 \[
-  \dot{q}_t \ge a - \frac{2M + 3\Gamma}{4}\sqrt{2\delta} =: c > 0
+  \dot{q}_t \ge a - \frac{2M + 3\Gamma}{4}\sqrt{2 d_t} \qquad \text{for a.e. } t \ge 0.
 \]
-for a.e. sufficiently large $t$, contradicting $0 \le q_t \le 1$.
+Integrating over $[0, T]$, setting $\bar{d}_T := \frac{1}{T}\int_0^T d_t\,dt$, using $q_T - q_0 \le 1$, and applying Jensen's inequality to the concave function $u \mapsto \sqrt{2u}$ gives
+\[
+  \frac{2M + 3\Gamma}{4}\sqrt{2\bar{d}_T}
+  \ge \frac{2M + 3\Gamma}{4}\cdot\frac{1}{T}\int_0^T \sqrt{2 d_t}\,dt
+  \ge a - \frac{1}{T}.
+\]
+Taking $\liminf_{T\to\infty}$ and squaring (for $T > 1/a$) yields $2\liminf_{T\to\infty}\bar{d}_T \ge 16a^2/(2M + 3\Gamma)^2$, i.e., \eqref{eq:ancilla-corridor}.
 \end{proof}
 
 \section{Autonomous Achievability by Poisson Resetting}
@@ -603,7 +620,7 @@ where $G_\ell^{(\alpha)}(\omega) \ge 0$ are the bath spectral densities and $H_{
 \begin{remark*}[Physical regime, Hermitian coupling, zero-temperature baths, and Lamb shifts]
 Four structural remarks clarify hypotheses (1)--(4) above:
 \begin{itemize}
-  \item \emph{Soft spectral filter interpretation:} The attenuation $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ is a modeling hypothesis representing an engineered band-edge filter (such as cascaded narrowband resonators or spectral-filter stages whose selectivity grows with architecture width $\ell$, with $q = 0$ recovering a width-independent unfiltered bath tail). Hypothesis~(2) is invoked only at zero-mode-to-bulk energies $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$; on any bulk-to-bulk block that happens to share such a Bohr frequency, only the uniform upper bound $G_{\max}$ of Hypothesis~(3) is used.
+  \item \emph{Soft spectral filter interpretation:} The attenuation $\varepsilon_\ell = \exp[-q\ell + o(\ell)]$ is a modeling hypothesis representing an engineered band-edge filter (such as cascaded narrowband resonators or spectral-filter stages whose selectivity grows with architecture width $\ell$, with $q = 0$ recovering a width-independent unfiltered bath tail). Because $G_\ell^{(\alpha)}(\omega)$ depends solely on the Bohr frequency $\omega$, any bulk-to-bulk transition sharing $\omega \in \mathrm{spec}(H_\ell)\setminus\{0\}$ automatically satisfies $G_\ell^{(\alpha)}(\omega) \le g_+\varepsilon_\ell \le G_{\max}$, while all remaining bulk Bohr frequencies (including near-zero intra-band spacings, where physical bath densities remain $O(1)$) are bounded uniformly by $G_{\max}$ in Hypothesis~(3).
   \item \emph{Zero-temperature (downward-only) baths:} By chiral symmetry $\Sigma_z H_\ell \Sigma_z = -H_\ell$, positive- and negative-energy bulk states carry identical $A_\ell$-site weights, so $\sum_{\omega < 0}\norm{\Pi_\omega S_\ell\ket{0_L}}^2 = \frac{1}{2}w_{\mathrm{far}}(1-w_{\mathrm{far}})$. Thus, if $G_\ell^{(\alpha)}(\omega) = 0$ for $\omega > 0$ while $G_\ell^{(\alpha)}(\omega) \in [g_-\varepsilon_\ell, g_+\varepsilon_\ell]$ for $\omega < 0$, Proposition~\ref{prop:ssh-leakage} holds with $g_-$ replaced by $g_-/2$, leaving $a_\ell = \exp[-(2m+q)\ell + o(\ell)]$ and $g_{\min}$ unchanged.
   \item \emph{Combined Hermitian coupling $V = S_\ell + S_\ell^\dagger$:} If a single bath couples to the Hermitian operator $V = S_\ell + S_\ell^\dagger$ with secular jumps $V_\omega = A_\omega^{(+)} + A_\omega^{(-)}$ and spectral density $G_\ell(\omega)$, orthogonality of rail-$1$ and rail-$0$ ranges forces $(A_\omega^{(+)})^\dagger A_\omega^{(-)} = 0$ identically. Hence
   \[
@@ -789,7 +806,7 @@ The controller budget $\Gamma = \esssup_t\indnorm{\cK_t}$ is an induced superope
 \section{Formal Verification and Reproducible Numerical Diagnostics}
 \label{sec:numerics}
 
-To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.3}) with continuous integration at\\
+To eliminate every reproducibility gap of Version~1, all algebraic cores and diagnostic checks are backed by the public MIT-licensed verification repository (tag \texttt{v1.0.4}) with continuous integration at\\
 \centerline{\url{https://github.com/lluiseriksson/gkls-leaky-manifold-impossibility-v2}.}
 
 \subsection{Standalone Zero-Mathlib Lean 4.36.0 Formalization}
@@ -860,7 +877,7 @@ In addition, the diagnostic script \texttt{diagnostic\_numerics.py} (in \texttt{
 
 The boundary geometry must be attributed first. Carlen and Maas \cite{CarlenMaas2020} employ the positive exterior-block tangent condition in non-commutative optimal transport, and Cai, Govindarajan, and Junge \cite{Cai2025} characterize the boundary tangent cone of quantum state space as the Hermitian trace-zero operators $X$ with $QXQ \ge 0$ and prove that every such direction equals $\cG(\rho)$ for some GKLS generator $\cG$. Lemma~\ref{lem:tangent-cone} is therefore an explicit jump-operator specialization of known geometry, not a new tangent-cone theorem.
 
-The quantum-control literature characterizes invariant and attractive subspaces and constructs stabilizing Lindbladians for prescribed target states \cite{TicozziViola2009,TicozziSchirmerWang2010,TicozziViola2012,JohnsonTicozziViola2016,Karuvade2018}, alongside dissipative Zeno stabilization \cite{Popkov2018} and decoherence-free subspaces \cite{Lidar1998}. Those works ask when engineered dynamics stabilize a target. Here we fix an adverse leaky generator $\cL$ and turn the one-sided boundary geometry into an additive and ancilla-assisted no-cancellation obstruction, a time-dependent dynamic corridor bound without stationarity assumptions, and an order-optimal minimax law.
+The quantum-control literature characterizes invariant and attractive Markovian subspaces and subsystems \cite{TicozziViola2008,TicozziViola2009} and constructs stabilizing Lindbladians for prescribed target states \cite{TicozziSchirmerWang2010,TicozziViola2012,JohnsonTicozziViola2016,Karuvade2018}, alongside dissipative Zeno stabilization \cite{Popkov2018} and decoherence-free subspaces \cite{Lidar1998}. In particular, Ticozzi and Viola \cite{TicozziViola2008} establish necessary and sufficient algebraic conditions on $(H, \{L_j\})$ for a subspace or subsystem to be invariant and attractive under a single designed GKLS generator. Here we address the converse additive-disturbance question: fixing an adverse leaky generator $\cL$ that violates subspace invariance at first order, we turn the one-sided boundary geometry into an additive and ancilla-assisted no-cancellation obstruction, non-stationary Ces\`aro time-average and asymptotic corridor bounds, and an order-optimal minimax law.
 
 In autonomous quantum error correction, Shtanko et al.~\cite{Shtanko2025} derive logical error bounds in terms of noise and recovery rates; their global decoder has the algebraic replacement structure $\kappa(\cR - \id)$ already underlying our reset witness, and stochastic resetting provides the standard renewal formula \cite{Evans2020,Perfetto2021}. We do not claim the reset generator or renewal formula as new; we use them solely as an explicit achievability witness matching our universal dynamic lower bound. Our companion records \cite{Eriksson2026Maintenance,Eriksson2026SupportLeakage} analyze discrete-cycle endpoint maintenance, thermodynamic restoration horizons, and rapid-replacement singularities for dual-rail SSH codes (where the microscopic leakage scale $a_\ell \sim e^{-(2m+q)\ell}$ governs bounded-latency refresh and exponent transmutation in discrete replacement cycles). The present paper is mathematically self-contained and addresses a distinct continuous-time control question: whether an always-on additive GKLS generator $\cK_t$ can stabilize a leaky target continuously in time. Its incremental contributions beyond \cite{Eriksson2026Maintenance,Eriksson2026SupportLeakage} are the general finite-dimensional additive and ancilla-assisted no-cancellation theorems (Theorems~\ref{thm:no-cancellation} and \ref{thm:ancilla}), the non-stationary system-only and ancilla-assisted dynamic corridor and escape-time bounds (Theorems~\ref{thm:corridor} and \ref{thm:ancilla-corridor}, Corollary~\ref{cor:escape}), the global non-asymptotic $O(\kappa^{-2})$ Poisson-reset remainder and $\Theta(\Gamma^{-1})$ minimax law (Theorems~\ref{thm:stationary-reset}--\ref{thm:minimax}), and the continuous-time autonomous GKLS controller-growth threshold (Theorems~\ref{thm:ssh-nec}--\ref{thm:ssh-suff}).
 
